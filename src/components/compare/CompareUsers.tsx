@@ -119,7 +119,7 @@ const CompareUsers = () => {
 
           <ComparisonPreview userA={profileA} userB={profileB} />
 
-          <CompareOverview />
+          <CompareOverview userA={profileA} userB={profileB} />
 
           <CompareInsight />
 

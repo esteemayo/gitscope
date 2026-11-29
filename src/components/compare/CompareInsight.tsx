@@ -12,7 +12,7 @@ const CompareInsight = () => {
   return (
     <section className='compare-insight'>
       <SectionHeader
-        icon={<InsightIcon />}
+        icon={InsightIcon}
         title='Key insights'
         description='Quick comparison summary'
       />

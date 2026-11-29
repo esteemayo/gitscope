@@ -1,10 +1,10 @@
 'use client';
 
+import { Clock3 } from 'lucide-react';
 import { lazy, Suspense } from 'react';
 
 import SectionHeader from '../ui/SectionHeader';
 import TimelineSummary from './TimelineSummary';
-import TimelineIcon from '../icons/TimelineIcon';
 
 import { useMediaQuery } from '@/hooks/useMediaQuery';
 import { CompareTimelineProps } from '@/types/compare/compare.timeline.type';
@@ -28,7 +28,7 @@ const CompareTimeline = ({
   return (
     <section className='compare-timeline'>
       <SectionHeader
-        icon={<TimelineIcon />}
+        icon={Clock3}
         title='Activity timeline'
         description='Repository updates across months'
       />

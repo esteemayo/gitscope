@@ -3,109 +3,127 @@
 @use '../abstracts/responsive' as bp;
 
 .compare-stat {
-  padding: 1.6rem;
+  padding: 1.8rem;
   background-color: var(--bg-tertiary);
   border: 1px solid var(--border);
-  box-shadow: var(--shadow);
-  border-radius: 1.2rem;
+  border-radius: 1.4rem;
   overflow: hidden;
   isolation: isolate;
   transition:
     background-color 0.25s ease,
     border-color 0.25s ease,
-    box-shadow 0.25s ease;
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
 
-  @media (max-width: 25em) {
-    padding: 1.2rem;
+  @include bp.sm {
+    padding: 1.6rem;
   }
 
-  @media (max-width: 20em) {
-    padding: 0.8rem;
+  &:hover {
+    border-color: color-mix(in srgb, var(--winner-accent) 30%, var(--border));
+    box-shadow: 0 0 1.8rem
+      color-mix(in srgb, var(--winner-accent) 8%, transparent);
+    transform: translateY(-2px);
   }
 
-  &.winnerA {
-    border: 1px solid
-      color-mix(in srgb, var(--accent-color-one) 20%, var(--border));
+  &__tie {
+    --winner-accent: var(--text-muted);
+  }
 
-    &:hover {
-      box-shadow: 0 0 2rem
-        color-mix(in srgb, var(--accent-color-one) 30%, transparent);
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+
+    &--label {
+      display: inline-block;
+      text-transform: capitalize;
+      text-rendering: optimizeLegibility;
+      font-weight: 600;
+      font-size: var(--fz-sm);
+      color: inherit;
+      line-height: 1.1;
     }
-  }
 
-  &.winnerB {
-    border: 1px solid
-      color-mix(in srgb, var(--accent-color-two) 20%, var(--border));
+    &--status {
+      flex-shrink: 0;
 
-    &:hover {
-      box-shadow: 0 0 2rem
-        color-mix(in srgb, var(--accent-color-two) 30%, transparent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+
+      width: fit-content;
+      text-transform: capitalize;
+      font-size: 1.1rem;
+      padding: 3px 0.7rem;
+      background-color: color-mix(in srgb, var(--border) 20%, transparent);
+      color: var(--text-muted);
+      border: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+      border-radius: 100rem;
+      user-select: none;
+      transition:
+        background-color 0.25s ease,
+        color 0.25s ease,
+        border-color 0.25s ease;
     }
-  }
-
-  &.win {
-    border-color: var(--color-blue-400);
-    box-shadow: 0 0 0 1px var(--color-blue-400) inset;
-  }
-
-  &__label {
-    display: inline-block;
-    text-transform: capitalize;
-    text-rendering: optimizeLegibility;
-    font-weight: 500;
-    font-size: var(--fz-md);
-    color: inherit;
-    line-height: 1.1;
   }
 
   &__values {
     display: flex;
-    align-items: center;
+    align-items: baseline;
     gap: 0.8rem;
 
-    margin-top: 0.6rem;
+    margin-top: 1.4rem;
+  }
 
-    &--value {
-      font-weight: 500;
-      font-size: 100%;
-      color: var(--text-muted);
-      transition: color 0.25s ease;
+  &__value {
+    font-weight: 600;
+    font-size: var(--fz-lg);
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum';
+    color: var(--text-muted);
+    line-height: 1.2;
+    transition: color 0.25s ease;
 
-      &.winnerA {
-        color: var(--accent-color-one);
-      }
-
-      &.winnerB {
-        color: var(--accent-color-two);
-      }
+    &--winner-a {
+      color: var(--accent-color-one);
     }
 
-    &--versus {
-      font-size: var(--fz-xxs);
-      color: inherit;
+    &--winner-b {
+      color: var(--accent-color-two);
     }
+  }
+
+  &__versus {
+    text-transform: lowercase;
+    font-size: var(--fz-xxs);
+    color: var(--text-muted);
+    transition: color 0.25s ease;
   }
 
   &__bar {
     display: flex;
 
-    height: 0.8rem;
-    margin-top: 0.6rem;
+    width: 100%;
+    height: 0.7rem;
+    margin-top: 1.4rem;
     background-color: color-mix(in srgb, var(--border) 70%, transparent);
-    border-radius: var(--border-radius);
+    border-radius: 100rem;
     overflow: hidden;
     transition: background-color 0.25s ease;
 
-    &--fillA,
-    &--fillB {
+    &--a,
+    &--b {
       height: 100%;
+      transition: width 0.4s ease;
     }
 
-    &--fillA {
+    &--a {
       background-color: var(--accent-color-one);
     }
 
-    &--fillB {
+    &--b {
       background-color: var(--accent-color-two);
     }
   }
@@ -113,78 +131,90 @@
   &__legend {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: 1.2rem;
 
-    margin-top: 0.8rem;
-
-    &--text {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-
-      text-transform: initial;
-      font-size: var(--fz-xxs);
-      color: var(--text-muted);
-      line-height: 1.3;
-      transition: color 0.25s ease;
-    }
-
-    &--dotA,
-    &--dotB {
-      width: 0.8rem;
-      height: 0.8rem;
-      border-radius: 100%;
-      user-select: none;
-      pointer-events: none;
-    }
-
-    &--dotA {
-      background-color: var(--accent-color-one);
-    }
-
-    &--dotB {
-      background-color: var(--accent-color-two);
-    }
-  }
-
-  &__diff {
-    display: block;
     margin-top: 1rem;
   }
 
-  &__user {
+  &__legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+
+    min-width: 0;
+  }
+
+  &__legend-dot {
+    flex-shrink: 0;
+
+    width: 0.8rem;
+    height: 0.8rem;
+    border-radius: 100%;
+
+    &--a {
+      background-color: var(--accent-color-one);
+      box-shadow: 0 0 0 4px
+        color-mix(in srgb, var(--accent-color-one) 10%, transparent);
+    }
+
+    &--b {
+      background-color: var(--accent-color-two);
+      box-shadow: 0 0 0 4px
+        color-mix(in srgb, var(--accent-color-two) 10%, transparent);
+    }
+  }
+
+  &__legend-username {
+    max-width: 100%;
+    text-transform: none;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: var(--fz-xxs);
+    color: var(--text-muted);
+    overflow: hidden;
+    transition: color 0.25s ease;
+  }
+
+  &__footer {
+    margin-top: 1.6rem;
+  }
+
+  &__result {
     display: flex;
     align-items: center;
     gap: 0.8rem;
 
-    padding: 0.6rem 1rem;
-    border-radius: 10rem;
+    min-width: 0;
+    padding: 0.8rem 1rem;
+    background-color: color-mix(
+      in srgb,
+      var(--winner-accent) 9%,
+      var(--bg-secondary)
+    );
+    border: 1px solid
+      color-mix(in srgb, var(--winner-accent) 18%, var(--border));
 
-    @media (max-width: 57.5em) {
-      width: fit-content;
-    }
+    border-radius: 1rem;
+    transition:
+      background-color 0.25s ease,
+      border-color 0.25s ease;
 
-    &.winnerA {
-      background-color: color-mix(
-        in srgb,
-        var(--accent-color-one) 12%,
-        transparent
-      );
-      border: 1px solid
-        color-mix(in srgb, var(--accent-color-one) 20%, transparent);
-    }
+    &--tie {
+      justify-content: center;
 
-    &.winnerB {
-      background-color: color-mix(
-        in srgb,
-        var(--accent-color-two) 12%,
-        transparent
-      );
-      border: 1px solid
-        color-mix(in srgb, var(--accent-color-two) 20%, transparent);
+      span {
+        font-size: var(--fz-xs);
+        color: var(--text-muted);
+        transition: color 0.25s ease;
+      }
     }
 
     .user-avatar {
+      &__img {
+        border-color: color-mix(in srgb, var(--winner-accent) 18%, transparent);
+      }
+
       &__fallback {
         svg {
           width: 1.6rem;
@@ -194,20 +224,29 @@
     }
   }
 
-  &__content {
+  &__result-content {
     display: flex;
-    gap: 0.25rem;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.4rem;
 
-    &--username {
-      font-weight: 500;
-      font-size: var(--fz-xs);
-      color: inherit;
-    }
+    min-width: 0;
+    user-select: none;
+  }
 
-    &--text {
-      font-size: var(--fz-xxs);
-      color: var(--text-muted);
-      transition: color 0.25s ease;
-    }
+  &__winner {
+    max-width: 100%;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 600;
+    font-size: var(--fz-xs);
+    color: var(--winner-accent);
+    overflow: hidden;
+  }
+
+  &__difference {
+    font-size: var(--fz-xxs);
+    color: var(--text-muted);
+    transition: color 0.25s ease;
   }
 }

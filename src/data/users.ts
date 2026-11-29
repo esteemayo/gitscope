@@ -21,6 +21,6 @@ export const userProfileB: GitHubUserPreview = {
   html_url: 'https://github.com/brittany',
   followers: 5000,
   following: 400,
-  public_repos: 2000,
+  public_repos: 3000,
   created_at: '2010-05-29T15:34:58Z',
 };

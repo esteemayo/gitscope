@@ -38,7 +38,7 @@ const CompareProfiles = ({
   return (
     <section className='compare-profiles'>
       <SectionHeader
-        icon={<UserIcon />}
+        icon={UserIcon}
         title='Developer profiles'
         description='Side-by-side GitHub profile comparison'
       />
