@@ -1,0 +1,103 @@
+@use '../../abstracts/mixins' as *;
+@use '../../abstracts/animation';
+@use '../../abstracts/responsive' as bp;
+
+.compare-insights {
+  width: 100%;
+  max-width: 140rem;
+  margin-inline: auto;
+  padding: 4rem 8rem;
+
+  @media (max-width: 56.25em) {
+    padding: 4rem 3.2rem;
+  }
+
+  @media (max-width: 25em) {
+    padding: 3rem 1.6rem;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(min-content, 1fr));
+    gap: 1.8rem;
+
+    @include bp.sm {
+      grid-template-columns: 1fr;
+      gap: 1.4rem;
+    }
+  }
+
+  &__takeaway {
+    display: flex;
+    gap: 1.2rem;
+
+    margin-top: 2rem;
+    padding: 1.8rem;
+    background-color: var(--bg-tertiary);
+    border: 1px solid var(--border);
+    border-radius: 1.4rem;
+    isolation: isolate;
+    transition:
+      background-color 0.25s ease,
+      border-color 0.25s ease;
+
+    @include bp.sm {
+      padding: 1.4rem;
+    }
+  }
+
+  &__takeaway-icon {
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
+    width: 3.6rem;
+    height: 3.6rem;
+    background-color: color-mix(
+      in srgb,
+      var(--color-blue-800, var(--color-purple-500)) 12%,
+      var(--bg-tertiary)
+    );
+    color: var(--color-blue-800, var(--color-purple-500));
+    border: 1px solid
+      color-mix(
+        in srgb,
+        var(--color-blue-800, var(--color-purple-500)) 18%,
+        var(--border)
+      );
+    border-radius: 1rem;
+
+    svg {
+      width: 1.8rem;
+      height: 1.8rem;
+      color: currentColor;
+      stroke: currentColor;
+    }
+  }
+
+  &__takeaway-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+
+    min-width: 0;
+
+    h3 {
+      display: inline-block;
+      text-transform: none;
+      text-rendering: optimizeLegibility;
+      font-weight: 600;
+      font-size: var(--fz-sm);
+      color: inherit;
+      line-height: 1.1;
+    }
+
+    p {
+      text-wrap: pretty;
+      font-size: var(--fz-xs);
+      color: var(--text-muted);
+      transition: color 0.25s ease;
+    }
+  }
+}

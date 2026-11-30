@@ -1,7 +1,7 @@
 import UserBadge from '../ui/UserBadge';
 import { ComparisonPreviewProps } from '@/types/compare/comparison.preview.type';
 
-import '../../styles/components/ComparisonPreview.scss';
+import '../../styles/components/compare/ComparisonPreview.scss';
 
 const ComparisonPreview = ({ userA, userB }: ComparisonPreviewProps) => {
   return (

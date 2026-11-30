@@ -9,7 +9,7 @@ import TimelineSummary from './TimelineSummary';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
 import { CompareTimelineProps } from '@/types/compare/compare.timeline.type';
 
-import '../../styles/components/CompareTimeline.scss';
+import '../../styles/components/compare/CompareTimeline.scss';
 
 const CompareTimelineChart = lazy(
   () => import('@/charts/CompareTimelineChart'),

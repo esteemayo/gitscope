@@ -1,7 +1,11 @@
+import { GitHubUserPreview } from './index';
+
 export interface CompareFormProps {
   userA: string;
   userB: string;
   isLoading?: boolean;
+  profileA: GitHubUserPreview;
+  profileB: GitHubUserPreview;
   onChangeUserA: React.Dispatch<React.SetStateAction<string>>;
   onChangeUserB: React.Dispatch<React.SetStateAction<string>>;
   onSwap(): void;

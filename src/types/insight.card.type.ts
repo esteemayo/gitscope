@@ -1,6 +1,6 @@
-export interface InsightCardProps {
-  icon: React.ReactNode;
-  title: string;
-  tooltip?: string;
-  value: string;
+import { CompareInsight, CompareInsightUser } from './compare';
+
+export interface InsightCardProps extends CompareInsight {
+  userA: CompareInsightUser;
+  userB: CompareInsightUser;
 }

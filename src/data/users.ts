@@ -6,7 +6,7 @@ export const userProfileA: GitHubUserPreview = {
   avatar_url: 'https://github.com/octocat.png',
   location: 'San Francisco',
   company: 'SwiftPay',
-  html_url: 'https://github.com/esteemayo',
+  html_url: 'https://github.com/octocat',
   followers: 1200,
   following: 180,
   public_repos: 3000,
@@ -14,13 +14,14 @@ export const userProfileA: GitHubUserPreview = {
 };
 
 export const userProfileB: GitHubUserPreview = {
-  name: 'Brittany Chiang',
-  login: 'brittany',
-  location: 'United States of America',
+  name: 'Brad Traversy',
+  login: 'bradtraversy',
+  avatar_url: 'https://github.com/bradtraversy.png',
+  location: 'Boston, MA',
   company: 'Apple Inc.',
-  html_url: 'https://github.com/brittany',
-  followers: 5000,
+  html_url: 'https://github.com/bradtraversy',
+  followers: 28000,
   following: 400,
-  public_repos: 3000,
+  public_repos: 160,
   created_at: '2010-05-29T15:34:58Z',
 };

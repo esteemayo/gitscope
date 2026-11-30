@@ -6,7 +6,7 @@ import UserAvatar from '../ui/UserAvatar';
 import XCircleIcon from '../icons/XCircleIcon';
 
 import { CompareUserInputProps } from '@/types/compare/compare.user.input.type';
-import '../../styles/components/CompareUserInput.scss';
+import '../../styles/components/compare/CompareUserInput.scss';
 
 const CompareUserInput = ({
   name,

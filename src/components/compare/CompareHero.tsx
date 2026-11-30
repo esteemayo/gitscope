@@ -3,12 +3,14 @@ import { GitCompareArrows } from 'lucide-react';
 import CompareForm from '../forms/CompareForm';
 import { CompareHeroProps } from '@/types/compare/compare.hero.type';
 
-import '../../styles/components/CompareHero.scss';
+import '../../styles/components/compare/CompareHero.scss';
 
 const CompareHero = ({
   userA,
   userB,
   isLoading,
+  profileA,
+  profileB,
   onChangeUserA,
   onChangeUserB,
   onSwap,
@@ -49,6 +51,8 @@ const CompareHero = ({
             userA={userA}
             userB={userB}
             isLoading={isLoading}
+            profileA={profileA}
+            profileB={profileB}
             onChangeUserA={onChangeUserA}
             onChangeUserB={onChangeUserB}
             onSwap={onSwap}

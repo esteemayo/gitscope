@@ -10,7 +10,7 @@ import { getLeaderBadge } from '@/utils/compare/getLeaderBadge';
 import { mostRecentRepo } from '@/utils/compare/mostRecentRepo';
 
 import { CompareProfilesProps } from '@/types/compare/compare.profiles.type';
-import '../../styles/components/CompareProfiles.scss';
+import '../../styles/components/compare/CompareProfiles.scss';
 
 const CompareProfiles = ({
   userA,

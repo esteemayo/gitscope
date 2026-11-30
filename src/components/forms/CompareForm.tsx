@@ -8,12 +8,14 @@ import CompareUserInput from '../compare/CompareUserInput';
 import PopularComparisons from '../compare/PopularComparisons';
 
 import { CompareFormProps } from '@/types/compare/compare.form.type';
-import '../../styles/components/CompareForm.scss';
+import '../../styles/components/compare/CompareForm.scss';
 
 const CompareForm = ({
   userA,
   userB,
   isLoading,
+  profileA,
+  profileB,
   onChangeUserA,
   onChangeUserB,
   onSwap,
@@ -29,18 +31,7 @@ const CompareForm = ({
           label='Developer A'
           value={userA}
           placeholder='e.g. torvalds'
-          profile={{
-            name: 'The Octocat',
-            login: 'octocat',
-            avatar_url: 'https://github.com/octocat.png',
-            location: 'San Francisco',
-            company: 'SwiftPay',
-            html_url: 'https://github.com/esteemayo',
-            followers: 1200,
-            following: 180,
-            public_repos: 3000,
-            created_at: '2011-01-25T18:44:36Z',
-          }}
+          profile={profileA}
           onClear={() => onChangeUserA('')}
           onChange={onChangeUserA}
         />
@@ -66,17 +57,7 @@ const CompareForm = ({
           label='Developer B'
           value={userB}
           placeholder='e.g. gaearon'
-          profile={{
-            name: 'Brittany Chiang',
-            login: 'brittany',
-            location: 'United States of America',
-            company: 'Apple Inc.',
-            html_url: 'https://github.com/brittany',
-            followers: 5000,
-            following: 400,
-            public_repos: 2000,
-            created_at: '2010-05-29T15:34:58Z',
-          }}
+          profile={profileB}
           onClear={() => onChangeUserB('')}
           onChange={onChangeUserB}
         />

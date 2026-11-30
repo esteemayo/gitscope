@@ -6,13 +6,8 @@ import { getAvatarColor } from '@/utils/avatarColors';
 import { formatNumber } from '@/utils/formatNumber';
 import { compareValues } from '@/utils/compare/compareValues';
 
-// import { activityTimeline } from '@/utils/compare/getActivityTimeline';
-// import { getStats } from '@/utils/compare/getStats';
-// import { getMostActiveMonth } from '@/utils/compare/getMostActiveMonth';
-// import { getConsistencyScore } from '@/utils/compare/getConsistencyScore';
-
 import { CompareStatProps } from '@/types/compare/compare.stat.type';
-import '../../styles/components/CompareStat.scss';
+import '../../styles/components/compare/CompareStat.scss';
 
 type CustomCSSProperties = React.CSSProperties & {
   '--accent-color-one': string;

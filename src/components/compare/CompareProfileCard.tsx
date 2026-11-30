@@ -12,7 +12,7 @@ import CompanyIcon from '../icons/CompanyIcon';
 import { formatDate } from '@/utils/formatDate';
 import { CompareProfileCardProps } from '@/types/compare/compare.profile.card.type';
 
-import '../../styles/components/CompareProfileCard.scss';
+import '../../styles/components/compare/CompareProfileCard.scss';
 
 const CompareProfileCard = ({
   user,

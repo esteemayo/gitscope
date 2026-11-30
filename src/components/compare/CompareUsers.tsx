@@ -7,15 +7,16 @@ import Loader from '../ui/Loader';
 import CompareOverview from './CompareOverview';
 import CompareHero from './CompareHero';
 import CompareTimeline from './CompareTimeline';
-import CompareInsight from './CompareInsight';
+import CompareInsights from './CompareInsights';
 import ComparisonPreview from './ComparisonPreview';
 import CompareProfiles from './CompareProfiles';
 
-import { GitHubUserPreview } from '@/types/compare';
-import { REPOS, REPOS2 } from '@/data';
 import { userProfileA, userProfileB } from '@/data/users';
+import { REPOS, REPOS2 } from '@/data';
+import { buildCompareInsights } from '@/data/compare/build-compare-insights.data';
 
-import '../../styles/components/CompareUsers.scss';
+import { GitHubUserPreview } from '@/types/compare';
+import '../../styles/components/compare/CompareUsers.scss';
 
 const loadingStates = [
   'Fetching GitHub profiles...',
@@ -35,6 +36,19 @@ const CompareUsers = () => {
 
   const [showLoader, setShowLoader] = useState(false);
   const [messageIndex, setMessageIndex] = useState(0);
+
+  const insights = buildCompareInsights({
+    starsA: 200,
+    starsB: 300,
+    reposA: profileA.public_repos,
+    reposB: profileB.public_repos,
+    forksA: 50,
+    forksB: 30,
+    activeWeeksA: 44,
+    activeWeeksB: 36,
+    languagesA: ['TypeScript', 'HTML', 'SCSS', 'JavaScript'],
+    languagesB: ['TypeScript', 'JavaScript', 'C', 'PHP'],
+  });
 
   const handleSwapUsers = () => {
     setUserA((prevA) => {
@@ -109,6 +123,8 @@ const CompareUsers = () => {
             userA={userA}
             userB={userB}
             isLoading={isLoading}
+            profileA={profileA}
+            profileB={profileB}
             onChangeUserA={setUserA}
             onChangeUserB={setUserB}
             onSwap={handleSwapUsers}
@@ -121,7 +137,11 @@ const CompareUsers = () => {
 
           <CompareOverview userA={profileA} userB={profileB} />
 
-          <CompareInsight />
+          <CompareInsights
+            userA={profileA}
+            userB={profileB}
+            insights={insights}
+          />
 
           <CompareTimeline
             totalUpdatesA={200}

@@ -1,16 +1,17 @@
-import SectionHeader from '../ui/SectionHeader';
+import { ChartColumnIncreasing } from 'lucide-react';
+
 import CompareStat from '../ui/CompareStat';
-import CompareStatsIcon from '../icons/CompareStatsIcon';
+import SectionHeader from '../ui/SectionHeader';
 
 import { CompareOverviewProps } from '@/types/compare/compare.overview.type';
-import '../../styles/components/CompareOverview.scss';
+import '../../styles/components/compare/CompareOverview.scss';
 
 const CompareOverview = ({ userA, userB }: CompareOverviewProps) => {
   return (
     <section className='compare-overview'>
       <div className='compare-overview__container'>
         <SectionHeader
-          icon={CompareStatsIcon}
+          icon={ChartColumnIncreasing}
           title='Compare overview'
           description='Key GitHub metrics side-by-side'
         />
