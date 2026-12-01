@@ -9,6 +9,25 @@ const getUniqueLanguages = (languages: string[]) => {
   ).size;
 };
 
+const getYearsOnGitHub = (createdAt: string): number => {
+  const currentDate = new Date()
+  const createdDate = new Date(createdAt)
+
+  if (Number.isNaN(createdDate)) {
+    return 0
+  }
+
+  let years = currentDate.getFullYear() - createdDate.getFullYear()
+
+  const anniversary = new Date(currentDate.getFullYear(), createdDate.getMonth(), createdDate.getDate())
+
+  if (currentDate < anniversary) {
+    years--
+  }
+
+  return Math.max(0, years)
+}
+
 export const buildCompareInsights = (
   metrics: CompareInsightMetrics,
 ): CompareInsight[] => {
@@ -21,6 +40,9 @@ export const buildCompareInsights = (
   const languagesA = getUniqueLanguages(metrics.languagesA);
   const languagesB = getUniqueLanguages(metrics.languagesB);
 
+  const yearsA = getYearsOnGitHub(metrics.createdAtA)
+  const yearsB = getYearsOnGitHub(metrics.createdAtB)
+
   return [
     {
       id: 'repository-impact',
@@ -30,17 +52,7 @@ export const buildCompareInsights = (
       valueB: starsPerRepoB,
       displayA: `${starsPerRepoA.toFixed(1)} stars / repo`,
       displayB: `${starsPerRepoB.toFixed(1)} stars / repo`,
-      accentColor: '#'
-    },
-    {
-      id: 'activity-consistency',
-      title: 'Activity Consistency',
-      description: 'Active weeks over the last 52 weeks',
-      valueA: metrics.activeWeeksA,
-      valueB: metrics.activeWeeksB,
-      displayA: `${metrics.activeWeeksA} / 52 weeks`,
-      displayB: `${metrics.activeWeeksB} / 52 weeks`,
-      accentColor: '#'
+      accentColor: '#22C55E'
     },
     {
       id: 'community-impact',
@@ -50,7 +62,7 @@ export const buildCompareInsights = (
       valueB: forksPerRepoB,
       displayA: `${forksPerRepoA.toFixed(1)} forks / repo`,
       displayB: `${forksPerRepoB.toFixed(1)} forks / repo`,
-      accentColor: '#'
+      accentColor: '#F59E0B'
     },
     {
       id: 'technology-diversity',
@@ -60,7 +72,17 @@ export const buildCompareInsights = (
       valueB: languagesB,
       displayA: `${languagesA} languages`,
       displayB: `${languagesB} languages`,
-      accentColor: '#'
+      accentColor: '#4F46E5'
+    },
+    {
+      id: 'github-experience',
+      title: 'GitHub Experience',
+      description: 'Time since GitHub account creation',
+      valueA: yearsA,
+      valueB: yearsB,
+      displayA: `${yearsA} ${yearsA === 1 ? 'year' : 'years'}`,
+      displayB: `${yearsB} ${yearsB === 1 ? 'year' : 'years'} `,
+      accentColor: '#0EA5E9'
     },
   ];
 };

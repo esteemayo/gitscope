@@ -44,10 +44,10 @@ const CompareUsers = () => {
     reposB: profileB.public_repos,
     forksA: 50,
     forksB: 30,
-    activeWeeksA: 44,
-    activeWeeksB: 36,
     languagesA: ['TypeScript', 'HTML', 'SCSS', 'JavaScript'],
     languagesB: ['TypeScript', 'JavaScript', 'C', 'PHP'],
+    createdAtA: profileA.created_at,
+    createdAtB: profileB.created_at,
   });
 
   const handleSwapUsers = () => {

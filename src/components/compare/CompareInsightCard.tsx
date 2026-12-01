@@ -1,4 +1,4 @@
-import { Activity, Code2, GitFork, LucideIcon, Star } from 'lucide-react';
+import { CalendarDays, Code2, GitFork, LucideIcon, Star } from 'lucide-react';
 
 import UserAvatar from '../ui/UserAvatar';
 
@@ -7,11 +7,15 @@ import { InsightCardProps } from '@/types/insight.card.type';
 
 import '../../styles/components/compare/CompareInsightCard.scss';
 
+type CustomCSSProperties = React.CSSProperties & {
+  '--accent-color': string;
+};
+
 const INSIGHT_ICONS: Record<InsightKey, LucideIcon | React.ComponentType> = {
   'repository-impact': Star,
-  'activity-consistency': Activity,
   'community-impact': GitFork,
   'technology-diversity': Code2,
+  'github-experience': CalendarDays,
 };
 
 const getWinner = (valueA: number, valueB: number) => {
@@ -28,6 +32,7 @@ const CompareInsightCard = ({
   valueB,
   displayA,
   displayB,
+  accentColor,
   userA,
   userB,
 }: InsightCardProps) => {
@@ -43,6 +48,11 @@ const CompareInsightCard = ({
   return (
     <article
       className={`compare-insight-card compare-insight-card--${winner.toLowerCase()}`}
+      style={
+        {
+          '--accent-color': accentColor,
+        } as CustomCSSProperties
+      }
     >
       <div className='compare-insight-card__header'>
         <div className='compare-insight-card__icon'>

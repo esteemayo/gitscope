@@ -1,8 +1,8 @@
 export type InsightKey =
   | 'repository-impact'
-  | 'activity-consistency'
   | 'community-impact'
-  | 'technology-diversity';
+  | 'technology-diversity'
+  | 'github-experience';
 
 export type InsightWinner = 'A' | 'B' | 'tie';
 
@@ -39,10 +39,10 @@ export interface CompareInsightMetrics {
   reposB: number;
   forksA: number;
   forksB: number;
-  activeWeeksA: number;
-  activeWeeksB: number;
   languagesA: string[];
   languagesB: string[];
+  createdAtA: string;
+  createdAtB: string;
 }
 
 export interface CompareInsightUser {
