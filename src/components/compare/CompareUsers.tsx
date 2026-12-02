@@ -9,10 +9,10 @@ import CompareHero from './CompareHero';
 import CompareTimeline from './CompareTimeline';
 import CompareInsights from './CompareInsights';
 import ComparisonPreview from './ComparisonPreview';
-import CompareProfiles from './CompareProfiles';
+import CompareProfiles from './profiles/CompareProfiles';
 
+import { MOCK_REPOS_A, MOCK_REPOS_B } from '@/data/compare/repository.data';
 import { userProfileA, userProfileB } from '@/data/users';
-import { REPOS, REPOS2 } from '@/data';
 import { buildCompareInsights } from '@/data/compare/build-compare-insights.data';
 
 import { GitHubUserPreview } from '@/types/compare';
@@ -155,8 +155,10 @@ const CompareUsers = () => {
           <CompareProfiles
             userA={profileA}
             userB={profileB}
-            reposA={REPOS}
-            reposB={REPOS2}
+            repositoriesA={MOCK_REPOS_A}
+            repositoriesB={MOCK_REPOS_B}
+            contributionsA={100}
+            contributionsB={120}
           />
         </div>
       </div>

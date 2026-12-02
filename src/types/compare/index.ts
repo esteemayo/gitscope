@@ -9,9 +9,11 @@ export type InsightWinner = 'A' | 'B' | 'tie';
 export type LeaderBadgeVariant = 'repositories' | 'followers' | 'activity';
 
 export type GitHubUserPreview = {
+  id: number
   login: string;
-  avatar_url?: string;
   name: string | null;
+  avatar_url?: string;
+  bio: string | null
   location?: string;
   company?: string;
   html_url: string;

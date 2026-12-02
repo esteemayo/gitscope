@@ -1,0 +1,85 @@
+@use '../../../abstracts/mixins' as *;
+@use '../../../abstracts/animation';
+@use '../../../abstracts/responsive' as bp;
+
+.developer-repositories {
+  min-width: 0;
+  padding: 1.8rem;
+  background-color: var(--bg-tertiary);
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+
+  &__heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+
+    margin-bottom: 1.4rem;
+
+    span {
+      &:first-child {
+        font-weight: 600;
+        font-size: 1.5rem;
+        color: inherit;
+      }
+
+      &:last-child {
+        font-size: 1.1rem;
+        color: var(--text-muted);
+        transition: color 0.25s ease;
+      }
+    }
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  &__empty {
+    text-align: center;
+    font-size: var(--fz-xs);
+    padding: 2rem;
+    color: var(--text-muted);
+    transition: color 0.25s ease;
+  }
+
+  &__more {
+    &:link,
+    &:visited {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+
+      font-size: var(--fz-xxs);
+      margin-top: 1.4rem;
+      padding-top: 1.4rem;
+      color: var(--text-muted);
+      border-top: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+      transition: color 0.25s ease;
+    }
+
+    &:hover {
+      color: var(--accent-color, var(--color-blue-800));
+    }
+
+    span {
+      font-size: inherit;
+      color: currentColor;
+    }
+
+    svg {
+      width: 1.4rem;
+      height: 1.4rem;
+      color: currentColor;
+      stroke: currentColor;
+    }
+  }
+}
