@@ -1,0 +1,60 @@
+@use '../../../abstracts/mixins' as *;
+@use '../../../abstracts/animation';
+@use '../../../abstracts/responsive' as bp;
+
+.compare-profile-stat {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+
+  min-width: 0;
+
+  &__icon {
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
+    width: 3.2rem;
+    height: 3.2rem;
+    background-color: color-mix(
+      in srgb,
+      var(--accent-color, var(--color-blue-800)) 12%,
+      transparent
+    );
+    color: var(--accent-color, var(--color-blue-800));
+    border-radius: 0.8rem;
+
+    svg {
+      color: currentColor;
+      stroke: currentColor;
+    }
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+
+    min-width: 0;
+
+    &--value {
+      max-width: 100%;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-weight: 700;
+      font-size: var(--fz-sm);
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: 'tnum';
+      color: inherit;
+      overflow: hidden;
+      line-height: 1.1;
+    }
+
+    &--label {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      transition: color 0.25s ease;
+    }
+  }
+}

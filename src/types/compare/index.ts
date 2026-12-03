@@ -6,8 +6,6 @@ export type InsightKey =
 
 export type InsightWinner = 'A' | 'B' | 'tie';
 
-export type LeaderBadgeVariant = 'repositories' | 'followers' | 'activity';
-
 export type GitHubUserPreview = {
   id: number
   login: string;

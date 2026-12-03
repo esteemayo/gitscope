@@ -1,12 +1,13 @@
 'use client';
 
+import clsx from 'clsx';
+
 import SectionHeader from '../../ui/SectionHeader';
 import UserIcon from '../../icons/UserIcon';
-import CompareProfileCard from '../CompareProfileCard';
+import CompareProfileCard from './CompareProfileCard';
 import ComparisonLeaders from './ComparisonLeaders';
 import DeveloperRepositories from './DeveloperRepositories';
 
-import { getLeaderBadge } from '@/utils/compare/getLeaderBadge';
 import { mostRecentRepo } from '@/utils/compare/mostRecentRepo';
 
 import { CompareProfilesProps } from '@/types/compare/profiles/compare.profiles.type';
@@ -17,9 +18,11 @@ const CompareProfiles = ({
   userB,
   repositoriesA,
   repositoriesB,
+  className = '',
+  style,
 }: CompareProfilesProps) => {
   return (
-    <section className='compare-profiles'>
+    <section className={clsx('compare-profiles', className)} style={style}>
       <div className='compare-profiles__container'>
         <SectionHeader
           icon={UserIcon}
@@ -28,8 +31,9 @@ const CompareProfiles = ({
         />
 
         <div className='compare-profiles__users'>
-          {/* CompareProfileCard */}
-          {/* CompareProfileCard */}
+          <CompareProfileCard user={userA} />
+
+          <CompareProfileCard user={userB} />
         </div>
 
         <div className='compare-profiles__repositories'>

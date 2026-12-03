@@ -6,7 +6,6 @@
   min-width: 0;
   padding: 1.8rem;
   background-color: var(--bg-tertiary);
-  background-color: var(--bg-secondary);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   transition:
@@ -51,35 +50,44 @@
   }
 
   &__more {
-    &:link,
-    &:visited {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.6rem;
+    margin-top: 1.4rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
 
-      font-size: var(--fz-xxs);
-      margin-top: 1.4rem;
-      padding-top: 1.4rem;
-      color: var(--text-muted);
-      border-top: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
-      transition: color 0.25s ease;
-    }
+    &--link {
+      &:link,
+      &:visited {
+        justify-self: center;
 
-    &:hover {
-      color: var(--accent-color, var(--color-blue-800));
-    }
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.6rem;
 
-    span {
-      font-size: inherit;
-      color: currentColor;
-    }
+        position: relative;
+        width: fit-content;
+        font-size: var(--fz-xxs);
+        color: var(--text-muted);
+        user-select: none;
+        transition: color 0.25s ease;
 
-    svg {
-      width: 1.4rem;
-      height: 1.4rem;
-      color: currentColor;
-      stroke: currentColor;
+        @include animated-underline(
+          $color: var(--text-muted),
+          $hoverColor: var(--accent-color, var(--color-blue-800))
+        );
+      }
+
+      span {
+        font-size: inherit;
+        color: currentColor;
+      }
+
+      svg {
+        width: 1.4rem;
+        height: 1.4rem;
+        color: currentColor;
+        stroke: currentColor;
+      }
     }
   }
 }

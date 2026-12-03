@@ -20,7 +20,7 @@ const TopRepository = ({
   className,
   style,
 }: TopRepositoryProps) => {
-  const accentColor = getLanguageColor(language);
+  const languageAccent = getLanguageColor(language);
 
   return (
     <a
@@ -51,7 +51,7 @@ const TopRepository = ({
             className='top-repository__meta--language'
             style={
               {
-                '--language-accent': accentColor,
+                '--language-accent': languageAccent,
               } as CustomCSSProperties
             }
           >

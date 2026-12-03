@@ -8,4 +8,6 @@ export interface CompareProfilesProps {
   repositoriesB: CompareProfileRepository[];
   contributionsA: number;
   contributionsB: number;
+  className?: string;
+  style?: React.CSSProperties;
 }

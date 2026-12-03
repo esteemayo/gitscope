@@ -25,8 +25,10 @@
     margin-bottom: 1.8rem;
 
     svg {
-      width: 2rem;
-      height: 2rem;
+      flex-shrink: 0;
+
+      width: 1.6rem;
+      height: 1.6rem;
       color: var(--color-blue-800, var(--color-purple-500));
       stroke: currentColor;
     }
@@ -44,7 +46,7 @@
       text-transform: none;
       text-rendering: optimizeLegibility;
       font-weight: 600;
-      font-size: var(--fz-lg);
+      font-size: 1.5rem;
       color: inherit;
       line-height: 1.1;
     }

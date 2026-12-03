@@ -58,7 +58,7 @@ const ComparisonLeaders = ({
         </div>
 
         <Activity
-          size={20}
+          size={16}
           strokeWidth={1.8}
           role='img'
           aria-hidden='true'
