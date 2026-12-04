@@ -146,7 +146,7 @@ const CompareUsers = () => {
           <CompareTimeline
             totalUpdatesA={200}
             totalUpdatesB={300}
-            leaderName={profileA.name!}
+            leaderName={profileA.name || profileA.login}
             leaderDiff={32}
             peakMonthA='November'
             peakMonthB='February'

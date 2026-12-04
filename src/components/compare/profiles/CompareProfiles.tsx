@@ -1,14 +1,12 @@
 'use client';
 
 import clsx from 'clsx';
+import { UsersRound } from 'lucide-react';
 
-import SectionHeader from '../../ui/SectionHeader';
-import UserIcon from '../../icons/UserIcon';
 import CompareProfileCard from './CompareProfileCard';
-import ComparisonLeaders from './ComparisonLeaders';
+import SectionHeader from '../../ui/SectionHeader';
 import DeveloperRepositories from './DeveloperRepositories';
-
-import { mostRecentRepo } from '@/utils/compare/mostRecentRepo';
+import ComparisonLeaders from './ComparisonLeaders';
 
 import { CompareProfilesProps } from '@/types/compare/profiles/compare.profiles.type';
 import '../../../styles/components/compare/profiles/CompareProfiles.scss';
@@ -25,7 +23,7 @@ const CompareProfiles = ({
     <section className={clsx('compare-profiles', className)} style={style}>
       <div className='compare-profiles__container'>
         <SectionHeader
-          icon={UserIcon}
+          icon={UsersRound}
           title='Developer profiles'
           description='A closer look at both developers'
         />
@@ -45,8 +43,8 @@ const CompareProfiles = ({
         <ComparisonLeaders
           userA={userA}
           userB={userB}
-          contributionsA={300}
-          contributionsB={500}
+          repositoriesA={repositoriesA}
+          repositoriesB={repositoriesB}
         />
       </div>
     </section>

@@ -12,6 +12,10 @@
     background-color 0.25s ease,
     border-color 0.25s ease;
 
+  @media (max-width: 40em) {
+    padding: 1.4rem;
+  }
+
   &__heading {
     display: flex;
     align-items: center;

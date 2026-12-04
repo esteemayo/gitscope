@@ -11,7 +11,6 @@
   padding: 1.6rem 2rem;
   background-color: var(--bg-tertiary);
   border: 1px solid color-mix(in srgb, var(--accent-color) 20%, var(--border));
-  box-shadow: var(--shadow);
   border-radius: var(--radius);
   overflow: hidden;
   isolation: isolate;
@@ -43,8 +42,8 @@
   &:hover {
     transform: translateY(-2px);
     border-color: color-mix(in srgb, var(--accent-color) 30%, var(--border));
-    box-shadow: 0 0 2rem
-      color-mix(in srgb, var(--accent-color) 20%, transparent);
+    box-shadow: 0 0 1.8rem
+      color-mix(in srgb, var(--accent-color) 8%, transparent);
   }
 
   &__container {
@@ -84,7 +83,6 @@
     }
 
     &--username {
-      font-family: var(--font-mono);
       font-size: var(--fz-xxs);
       color: var(--text-muted);
       transition: color 0.25s ease;

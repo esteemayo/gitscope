@@ -1,10 +1,11 @@
 import { GitHubUserPreview } from '../index';
+import { CompareProfileRepository } from './index';
 
 export interface ComparisonLeadersProps {
   userA: GitHubUserPreview;
   userB: GitHubUserPreview;
-  contributionsA: number;
-  contributionsB: number;
+  repositoriesA: CompareProfileRepository[];
+  repositoriesB: CompareProfileRepository[];
   className?: string;
   style?: React.CSSProperties;
 }

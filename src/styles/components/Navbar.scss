@@ -103,8 +103,17 @@
     gap: 4px;
 
     padding: 4px;
-    background-color: color-mix(in srgb, var(--icon) 3%, transparent);
-    border: 1px solid color-mix(in srgb, var(--icon) 7%, transparent);
+    background-color: color-mix(
+      in srgb,
+      var(--color-blue-800, var(--color-purple-500)) 3%,
+      transparent
+    );
+    border: 1px solid
+      color-mix(
+        in srgb,
+        var(--color-blue-800, var(--color-purple-500)) 7%,
+        transparent
+      );
     border-radius: var(--radius);
 
     @media (max-width: 56.25em) {
@@ -131,16 +140,27 @@
       }
 
       &:hover {
-        background-color: color-mix(in srgb, var(--icon) 7%, transparent);
-        color: var(--color-blue-800);
-        color: var(--icon);
+        background-color: color-mix(
+          in srgb,
+          var(--color-blue-800, var(--color-purple-500)) 7%,
+          transparent
+        );
+        color: var(--color-blue-800, var(--color-purple-500));
       }
 
       &[aria-current='page'] {
-        background-color: color-mix(in srgb, var(--icon) 9%, transparent);
-        color: var(--icon);
+        background-color: color-mix(
+          in srgb,
+          var(--color-blue-800, var(--color-purple-500)) 9%,
+          transparent
+        );
+        color: var(--color-blue-800, var(--color-purple-500));
         box-shadow: inset 0 0 0 1px
-          color-mix(in srgb, var(--icon) 7%, transparent);
+          color-mix(
+            in srgb,
+            var(--color-blue-800, var(--color-purple-500)) 7%,
+            transparent
+          );
       }
 
       &:focus {
@@ -148,7 +168,7 @@
       }
 
       &:focus-visible {
-        @include focus-ring($width: 2px);
+        @include focus-ring();
       }
     }
   }
@@ -173,7 +193,12 @@
         font-size: var(--fz-xs);
         padding: 0 1.3rem;
         color: var(--color-white-50);
-        border: 1px solid color-mix(in srgb, var(--icon) 9%, transparent);
+        border: 1px solid
+          color-mix(
+            in srgb,
+            var(--color-blue-800, var(--color-purple-500)) 9%,
+            transparent
+          );
         border-radius: 0.9rem;
         transition:
           background-color 0.25s ease,
@@ -201,8 +226,16 @@
       }
 
       &:hover {
-        background-color: color-mix(in srgb, var(--icon) 6%, transparent);
-        border-color: color-mix(in srgb, var(--icon) 15%, transparent);
+        background-color: color-mix(
+          in srgb,
+          var(--color-blue-800, var(--color-purple-500)) 6%,
+          transparent
+        );
+        border-color: color-mix(
+          in srgb,
+          var(--color-blue-800, var(--color-purple-500)) 15%,
+          transparent
+        );
       }
 
       &:focus {
@@ -210,7 +243,7 @@
       }
 
       &:focus-visible {
-        @include focus-ring($width: 2px);
+        @include focus-ring();
       }
     }
   }
@@ -225,9 +258,18 @@
     font-weight: 600;
     font-size: var(--fz-xs);
     padding: 0 1.5rem;
-    background-color: color-mix(in srgb, var(--icon) 4%, transparent);
-    color: var(--icon);
-    border: 1px solid color-mix(in srgb, var(--icon) 12%, transparent);
+    background-color: color-mix(
+      in srgb,
+      var(--color-blue-800, var(--color-purple-500)) 4%,
+      transparent
+    );
+    color: var(--color-blue-800, var(--color-purple-500));
+    border: 1px solid
+      color-mix(
+        in srgb,
+        var(--color-blue-800, var(--color-purple-500)) 12%,
+        transparent
+      );
     border-radius: 0.9rem;
     cursor: pointer;
     transition:
@@ -236,8 +278,16 @@
       transform 0.25s ease;
 
     &:hover {
-      background-color: color-mix(in srgb, var(--icon) 8%, transparent);
-      border-color: color-mix(in srgb, var(--icon) 20%, transparent);
+      background-color: color-mix(
+        in srgb,
+        var(--color-blue-800, var(--color-purple-500)) 8%,
+        transparent
+      );
+      border-color: color-mix(
+        in srgb,
+        var(--color-blue-800, var(--color-purple-500)) 20%,
+        transparent
+      );
       transform: translateY(-1px);
     }
 
@@ -250,12 +300,12 @@
     }
 
     &:focus-visible {
-      @include focus-ring($width: 2px);
+      @include focus-ring();
     }
 
     &:disabled {
       opacity: 0.75;
-      pointer-events: none;
+      cursor: not-allowed;
     }
   }
 }

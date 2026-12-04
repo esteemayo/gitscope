@@ -1,4 +1,4 @@
-export type ComparisonLeader = 'A' | 'B' | 'tie';
+export type ComparisonLeader = 'A' | 'B' | 'tie' | 'unavailable';
 
 export type CompareProfileIcon = 'repository' | 'users' | 'user-round-plus';
 
@@ -19,10 +19,11 @@ export interface CompareProfileRepository {
   stargazers_count: number;
   forks_count: number;
   language: string | null;
+  updated_at: string;
 }
 
 export interface ComparisonLeadersType {
   repositories: ComparisonLeader;
   followers: ComparisonLeader;
-  activity: ComparisonLeader;
+  recentActivity: ComparisonLeader;
 }

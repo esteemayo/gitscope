@@ -63,14 +63,14 @@
     grid-template-columns: repeat(3, minmax(min-content, 1fr));
     gap: 1.2rem;
 
-    @media (max-width: 56.25em) {
-      grid-template-columns: 1fr;
+    @include bp.md {
+      grid-template-columns: minmax(min-content, 1fr);
     }
   }
 
   &__note {
     margin-top: 1.4rem;
-    font-size: var(--fz-xs);
+    font-size: 1.1rem;
     color: var(--text-muted);
     transition: color 0.25s ease;
   }

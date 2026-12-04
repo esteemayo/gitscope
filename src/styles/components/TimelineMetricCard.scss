@@ -7,12 +7,24 @@
   background-color: var(--bg-tertiary);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  transition: var(--transition);
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
 
   &:hover {
-    border-color: color-mix(in srgb, var(--icon) 20%, transparent);
-    box-shadow: 0 0 2rem color-mix(in srgb, var(--icon) 20%, transparent);
+    border-color: color-mix(
+      in srgb,
+      var(--color-blue-800, var(--color-purple-500)) 20%,
+      transparent
+    );
+    box-shadow: 0 0 1.8rem
+      color-mix(
+        in srgb,
+        var(--color-blue-800, var(--color-purple-500)) 8%,
+        transparent
+      );
     transform: translateY(-2px);
   }
 

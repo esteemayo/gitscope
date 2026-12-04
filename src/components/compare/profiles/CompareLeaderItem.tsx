@@ -2,8 +2,9 @@ import clsx from 'clsx';
 
 import { getAvatarColor } from '@/utils/avatarColors';
 import { formatNumber } from '@/utils/formatNumber';
-import { CompareLeaderItemProps } from '@/types/compare/profiles/compare.leader.item.type';
+import { formatTimeAgo } from '@/utils/formatTimeAgo';
 
+import { CompareLeaderItemProps } from '@/types/compare/profiles/compare.leader.item.type';
 import '../../../styles/components/compare/profiles/CompareLeaderItem.scss';
 
 type CustomCSSProperties = React.CSSProperties & {
@@ -48,7 +49,9 @@ const CompareLeaderItem = ({
             'compare-leader-item__value--is-leader': leader === 'A',
           })}
         >
-          {formatNumber(valueA)}
+          {typeof valueA === 'number'
+            ? formatNumber(valueA)
+            : formatTimeAgo(valueA)}
         </span>
 
         <span className='compare-leader-item__versus'>vs</span>
@@ -58,7 +61,9 @@ const CompareLeaderItem = ({
             'compare-leader-item__value--is-leader': leader === 'B',
           })}
         >
-          {formatNumber(valueB)}
+          {typeof valueB === 'number'
+            ? formatNumber(valueB)
+            : formatTimeAgo(valueB)}
         </span>
       </div>
     </div>

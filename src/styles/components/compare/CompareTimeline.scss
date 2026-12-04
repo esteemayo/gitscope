@@ -3,13 +3,18 @@
 @use '../../abstracts/responsive' as bp;
 
 .compare-timeline {
-  display: flex;
-  flex-direction: column;
-
   width: 100%;
-  max-width: 90rem;
+  max-width: 140rem;
   margin-inline: auto;
-  margin-bottom: 10rem;
+  padding: 4rem 8rem;
+
+  @media (max-width: 56.25em) {
+    padding: 4rem 3.2rem;
+  }
+
+  @media (max-width: 25em) {
+    padding: 3rem 1.6rem;
+  }
 
   &__chart {
     width: 100%;
@@ -18,9 +23,11 @@
     padding: 2rem;
     background-color: var(--bg-tertiary);
     border: 1px solid var(--border);
-    box-shadow: var(--shadow);
     border-radius: var(--radius);
-    transition: var(--transition);
+    transition:
+      background-color 0.25s ease,
+      border-color 0.25s ease,
+      box-shadow 0.25s ease;
 
     @include bp.md {
       display: none;
@@ -28,8 +35,17 @@
     }
 
     &:hover {
-      box-shadow: 0 0 2rem color-mix(in srgb, var(--icon) 20%, transparent);
-      border-color: color-mix(in srgb, var(--icon) 20%, transparent);
+      box-shadow: 0 0 1.8rem
+        color-mix(
+          in srgb,
+          var(--color-blue-800, var(--color-purple-500)) 8%,
+          transparent
+        );
+      border-color: color-mix(
+        in srgb,
+        var(--color-blue-800, var(--color-purple-500)) 20%,
+        transparent
+      );
     }
 
     &--inner {
@@ -64,7 +80,7 @@
     }
 
     @include bp.md {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(min-content, 1fr);
     }
   }
 }

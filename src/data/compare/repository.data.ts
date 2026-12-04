@@ -11,6 +11,7 @@ export const MOCK_REPOS_A: CompareProfileRepository[] = [
     stargazers_count: 2000,
     forks_count: 300,
     language: 'JavaScript',
+    updated_at: '2024-06-01T12:00:00Z',
   },
   {
     id: 2,
@@ -22,6 +23,7 @@ export const MOCK_REPOS_A: CompareProfileRepository[] = [
     stargazers_count: 1000,
     forks_count: 100,
     language: 'TypeScript',
+    updated_at: '2026-04-09T12:00:00Z',
   },
   {
     id: 3,
@@ -33,6 +35,7 @@ export const MOCK_REPOS_A: CompareProfileRepository[] = [
     stargazers_count: 10000,
     forks_count: 500,
     language: 'TypeScript',
+    updated_at: '2026-12-03T12:00:00Z',
   },
   {
     id: 4,
@@ -44,6 +47,7 @@ export const MOCK_REPOS_A: CompareProfileRepository[] = [
     stargazers_count: 1500,
     forks_count: 450,
     language: 'TypeScript',
+    updated_at: '2024-01-31T12:00:00Z',
   },
 ];
 
@@ -58,6 +62,7 @@ export const MOCK_REPOS_B: CompareProfileRepository[] = [
     stargazers_count: 1700,
     forks_count: 25,
     language: 'TypeScript',
+    updated_at: '2026-01-15T12:00:00Z',
   },
   {
     id: 2,
@@ -69,6 +74,7 @@ export const MOCK_REPOS_B: CompareProfileRepository[] = [
     stargazers_count: 2300,
     forks_count: 1100,
     language: 'JavaScript',
+    updated_at: '2025-12-11T12:00:00Z',
   },
   {
     id: 3,
@@ -80,6 +86,7 @@ export const MOCK_REPOS_B: CompareProfileRepository[] = [
     stargazers_count: 3000,
     forks_count: 900,
     language: 'SCSS',
+    updated_at: '2024-10-18T12:00:00Z',
   },
   {
     id: 4,
@@ -91,5 +98,6 @@ export const MOCK_REPOS_B: CompareProfileRepository[] = [
     stargazers_count: 3200,
     forks_count: 1000,
     language: 'TypeScript',
+    updated_at: '2025-12-30T12:00:00Z',
   },
 ];

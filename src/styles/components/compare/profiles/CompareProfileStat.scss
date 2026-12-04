@@ -9,6 +9,17 @@
 
   min-width: 0;
 
+  @media (max-width: 56.25em) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.6rem;
+  }
+
+  @include bp.md {
+    flex-direction: row;
+    align-items: center;
+  }
+
   &__icon {
     flex-shrink: 0;
 

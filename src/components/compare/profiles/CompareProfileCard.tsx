@@ -108,7 +108,7 @@ const CompareProfileCard = ({
 
         <div className='compare-profile-card__meta'>
           {user.location && (
-            <span>
+            <span className='compare-profile-card__meta--location'>
               <MapPin
                 size={14}
                 strokeWidth={1.8}
@@ -121,7 +121,7 @@ const CompareProfileCard = ({
           )}
 
           {user.company && (
-            <span>
+            <span className='compare-profile-card__meta--company'>
               <Building2
                 size={14}
                 strokeWidth={1.8}
@@ -133,7 +133,7 @@ const CompareProfileCard = ({
             </span>
           )}
 
-          <span>
+          <span className='compare-profile-card__meta--joined'>
             <CalendarDays
               size={14}
               strokeWidth={1.8}
@@ -147,7 +147,7 @@ const CompareProfileCard = ({
 
         <div className='compare-profile-card__stats'>
           {stats.map((stat) => (
-            <CompareProfileStat key={stat.label} {...stat} />
+            <CompareProfileStat key={stat.id} {...stat} />
           ))}
         </div>
       </div>

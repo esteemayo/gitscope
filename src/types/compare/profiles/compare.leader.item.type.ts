@@ -6,8 +6,8 @@ export interface CompareLeaderItemProps {
   leader: ComparisonLeader;
   userA: GitHubUserPreview;
   userB: GitHubUserPreview;
-  valueA: number;
-  valueB: number;
+  valueA: Date | null | number;
+  valueB: Date | null | number;
   className?: string;
   style?: React.CSSProperties;
 }
