@@ -38,7 +38,7 @@ const DeveloperRepositories = ({
       <div className='developer-repositories__heading'>
         <span>Top repositories</span>
 
-        <span>Top 3 by stars</span>
+        <span>Top {Math.max(0, topRepositories.length)} by stars</span>
       </div>
 
       <div className='developer-repositories__list'>

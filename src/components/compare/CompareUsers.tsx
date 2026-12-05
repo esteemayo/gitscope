@@ -4,12 +4,13 @@ import { useEffect, useState } from 'react';
 
 import Loader from '../ui/Loader';
 
-import CompareOverview from './CompareOverview';
-import CompareHero from './CompareHero';
-import CompareTimeline from './CompareTimeline';
-import CompareInsights from './CompareInsights';
 import ComparisonPreview from './ComparisonPreview';
+import CompareHero from './CompareHero';
 import CompareProfiles from './profiles/CompareProfiles';
+import CompareOverview from './CompareOverview';
+import DeveloperAnalytics from './analytics/DeveloperAnalytics';
+import CompareInsights from './CompareInsights';
+import CompareTimeline from './CompareTimeline';
 
 import { MOCK_REPOS_A, MOCK_REPOS_B } from '@/data/compare/repository.data';
 import { userProfileA, userProfileB } from '@/data/users';
@@ -141,6 +142,15 @@ const CompareUsers = () => {
             userA={profileA}
             userB={profileB}
             insights={insights}
+          />
+
+          <DeveloperAnalytics
+            userA={profileA}
+            userB={profileB}
+            repositoriesA={MOCK_REPOS_A}
+            repositoriesB={MOCK_REPOS_B}
+            languageBytesA={{ TypeScript: 3000 }}
+            languageBytesB={{ JavaScript: 2000 }}
           />
 
           <CompareTimeline

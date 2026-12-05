@@ -1,0 +1,93 @@
+@use '../../../abstracts/mixins' as *;
+@use '../../../abstracts/animation';
+@use '../../../abstracts/responsive' as bp;
+
+.metric-comparison {
+  min-width: 0;
+  padding: 1.8rem;
+  background-color: var(--bg-tertiary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
+
+  &:hover {
+    border-color: color-mix(in srgb, var(--border) 60%, transparent);
+    transform: translateY(-2px);
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 1.6rem;
+  }
+
+  &__label {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+
+    span {
+      font-weight: 500;
+      font-size: var(--fz-xs);
+      color: var(--text-muted);
+      transition: color 0.25s ease;
+    }
+  }
+
+  &__icon {
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
+    width: 3.4rem;
+    height: 3.4rem;
+    background-color: color-mix(
+      in srgb,
+      var(--accent-color, var(--color-blue-800)) 12%,
+      transparent
+    );
+    color: var(--accent-color, var(--color-blue-800));
+    border-radius: 0.875rem;
+
+    svg {
+      width: 1.8rem;
+      height: 1.8rem;
+      color: currentColor;
+      stroke: currentColor;
+    }
+  }
+
+  &__values {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+
+    margin-bottom: 1rem;
+
+    span {
+      font-weight: 700;
+      font-size: var(--fz-xl);
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: 'tnum';
+      color: inherit;
+    }
+  }
+
+  &__bars {
+  }
+
+  &__track {
+  }
+
+  &__fill {
+  }
+}
