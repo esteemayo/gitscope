@@ -41,7 +41,7 @@ const MetricComparison = ({
     >
       <div className='metric-comparison__header'>
         <div className='metric-comparison__label'>
-          <span className='metric-comparison__icon'>
+          <div className='metric-comparison__icon'>
             <Icon
               size={18}
               strokeWidth={1.8}
@@ -49,7 +49,7 @@ const MetricComparison = ({
               aria-hidden='true'
               focusable='false'
             />
-          </span>
+          </div>
 
           <span>{label}</span>
         </div>
@@ -64,14 +64,14 @@ const MetricComparison = ({
       <div className='metric-comparison__bars'>
         <div className='metric-comparison__track'>
           <span
-            className='metric-comparison__fill'
+            className='metric-comparison__fill metric-comparison__fill--a'
             style={{ width: `${widthA}%` }}
           />
         </div>
 
         <div className='metric-comparison__track'>
           <span
-            className='metric-comparison__fill'
+            className='metric-comparison__fill metric-comparison__fill--b'
             style={{ width: `${widthB}%` }}
           />
         </div>

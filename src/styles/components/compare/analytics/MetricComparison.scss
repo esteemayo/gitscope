@@ -3,10 +3,11 @@
 @use '../../../abstracts/responsive' as bp;
 
 .metric-comparison {
+  position: relative;
   min-width: 0;
   padding: 1.8rem;
   background-color: var(--bg-tertiary);
-  border: 1px solid var(--border);
+  border: 1px solid color-mix(in srgb, var(--accent-color) 16%, var(--border));
   border-radius: var(--radius);
   overflow: hidden;
   isolation: isolate;
@@ -15,9 +16,28 @@
     border-color 0.25s ease,
     transform 0.25s ease;
 
+  @include bp.md {
+    padding: 1.4rem;
+  }
+
+  &::before {
+    content: '';
+
+    position: absolute;
+    inset-block: 0;
+    left: 0;
+
+    width: 3px;
+    background-color: color-mix(in srgb, var(--accent-color) 85%, transparent);
+  }
+
   &:hover {
-    border-color: color-mix(in srgb, var(--border) 60%, transparent);
+    border-color: color-mix(in srgb, var(--accent-color) 32%, var(--border));
     transform: translateY(-2px);
+
+    &::before {
+      background-color: var(--accent-color);
+    }
   }
 
   &__header {
@@ -79,15 +99,40 @@
       font-variant-numeric: tabular-nums;
       font-feature-settings: 'tnum';
       color: inherit;
+
+      @include bp.md {
+        font-size: var(--fz-lg);
+      }
     }
   }
 
   &__bars {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
   }
 
   &__track {
+    width: 100%;
+    height: 0.65rem;
+    background-color: color-mix(in srgb, var(--border) 70%, transparent);
+    border-radius: 10rem;
+    overflow: hidden;
+    transition: background-color 0.25s ease;
   }
 
   &__fill {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    transition: width 0.4s ease;
+
+    &--a {
+      background-color: var(--developer-a-accent);
+    }
+
+    &--b {
+      background-color: var(--developer-b-accent);
+    }
   }
 }

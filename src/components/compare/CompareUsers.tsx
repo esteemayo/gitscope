@@ -7,10 +7,8 @@ import Loader from '../ui/Loader';
 import ComparisonPreview from './ComparisonPreview';
 import CompareHero from './CompareHero';
 import CompareProfiles from './profiles/CompareProfiles';
-import CompareOverview from './CompareOverview';
 import DeveloperAnalytics from './analytics/DeveloperAnalytics';
 import CompareInsights from './CompareInsights';
-import CompareTimeline from './CompareTimeline';
 
 import { MOCK_REPOS_A, MOCK_REPOS_B } from '@/data/compare/repository.data';
 import { userProfileA, userProfileB } from '@/data/users';
@@ -18,6 +16,7 @@ import { buildCompareInsights } from '@/data/compare/build-compare-insights.data
 
 import { GitHubUserPreview } from '@/types/compare';
 import '../../styles/components/compare/CompareUsers.scss';
+import CompareOverview from './overview/CompareOverview';
 
 const loadingStates = [
   'Fetching GitHub profiles...',
@@ -136,7 +135,12 @@ const CompareUsers = () => {
 
           <ComparisonPreview userA={profileA} userB={profileB} />
 
-          <CompareOverview userA={profileA} userB={profileB} />
+          <CompareOverview
+            userA={profileA}
+            userB={profileB}
+            repositoriesA={MOCK_REPOS_A}
+            repositoriesB={MOCK_REPOS_B}
+          />
 
           <CompareInsights
             userA={profileA}
@@ -149,17 +153,18 @@ const CompareUsers = () => {
             userB={profileB}
             repositoriesA={MOCK_REPOS_A}
             repositoriesB={MOCK_REPOS_B}
-            languageBytesA={{ TypeScript: 3000 }}
-            languageBytesB={{ JavaScript: 2000 }}
-          />
-
-          <CompareTimeline
-            totalUpdatesA={200}
-            totalUpdatesB={300}
-            leaderName={profileA.name || profileA.login}
-            leaderDiff={32}
-            peakMonthA='November'
-            peakMonthB='February'
+            languageBytesA={{
+              TypeScript: 58642,
+              JavaScript: 32000,
+              CSS: 13607,
+              HTML: 8500,
+            }}
+            languageBytesB={{
+              JavaScript: 45000,
+              Python: 38000,
+              TypeScript: 25000,
+              HTML: 12000,
+            }}
           />
 
           <CompareProfiles

@@ -1,4 +1,4 @@
-import { GitHubUserPreview } from './index';
+import { GitHubUserPreview } from '../index';
 
 export interface CompareStatProps {
   label: string;

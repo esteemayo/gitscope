@@ -1,13 +1,13 @@
 import clsx from 'clsx';
 
-import UserAvatar from './UserAvatar';
+import UserAvatar from '../../ui/UserAvatar';
 
 import { getAvatarColor } from '@/utils/avatarColors';
 import { formatNumber } from '@/utils/formatNumber';
 import { compareValues } from '@/utils/compare/compareValues';
 
-import { CompareStatProps } from '@/types/compare/compare.stat.type';
-import '../../styles/components/compare/CompareStat.scss';
+import { CompareStatProps } from '@/types/compare/overview/compare.stat.type';
+import '../../../styles/components/compare/overview/CompareStat.scss';
 
 type CustomCSSProperties = React.CSSProperties & {
   '--accent-color-one': string;
