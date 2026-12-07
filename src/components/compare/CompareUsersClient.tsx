@@ -14,13 +14,13 @@ const CompareUsersClient = () => {
     <Protected
       fallback={
         <AuthModal
-          icon={<GitCompareIcon size={28} />}
+          icon={GitCompareIcon}
           title='Compare GitHub Profiles'
           description='Sign in with GitHub to compare repositories and developer activity.'
           features={[
             'Repository comparison',
             'Language usage',
-            'Compare developer profiles',
+            'Developer profiles',
             'Stars and forks',
           ]}
           onBack={() => router.back()}

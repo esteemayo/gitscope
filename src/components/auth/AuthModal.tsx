@@ -1,6 +1,8 @@
+'use client';
+
 import { signIn } from 'next-auth/react';
 import { motion } from 'framer-motion';
-import { CheckCircle2, Lock } from 'lucide-react';
+import { ArrowLeft, Check, LockKeyhole, ShieldCheck } from 'lucide-react';
 
 import GitHubLogoIcon from '../icons/GitHubLogoIcon';
 import { AuthModalProps } from '@/types/auth/auth.modal.type';
@@ -30,10 +32,10 @@ const itemVariants = {
 };
 
 const AuthModal = ({
-  icon,
   title,
   description,
   features,
+  icon: Icon,
   onBack,
 }: AuthModalProps) => {
   return (
@@ -45,10 +47,33 @@ const AuthModal = ({
     >
       <div className='auth-modal__container'>
         <motion.div variants={itemVariants} className='auth-modal__icon'>
-          {icon ?? <Lock size={28} />}
+          {Icon ? (
+            <Icon
+              size={24}
+              strokeWidth={1.8}
+              role='img'
+              aria-hidden='true'
+              focusable='false'
+            />
+          ) : (
+            <LockKeyhole
+              size={24}
+              strokeWidth={1.8}
+              role='img'
+              aria-hidden='true'
+              focusable='false'
+            />
+          )}
         </motion.div>
 
         <div className='auth-modal__content'>
+          <motion.span
+            variants={itemVariants}
+            className='auth-modal__content--eyebrow'
+          >
+            GitScope access
+          </motion.span>
+
           <motion.h2
             variants={itemVariants}
             className='auth-modal__content--heading'
@@ -64,21 +89,37 @@ const AuthModal = ({
           </motion.p>
         </div>
 
-        <motion.div variants={itemVariants} className='auth-modal__features'>
-          {features?.map((feature) => (
-            <motion.div
-              key={feature}
-              variants={itemVariants}
-              className='auth-modal__features--item'
-            >
-              <CheckCircle2 size={18} />
+        {features?.length ? (
+          <motion.div variants={itemVariants} className='auth-modal__features'>
+            <span className='auth-modal__features--heading'>
+              What you&apos;ll get access to
+            </span>
 
-              <span>{feature}</span>
-            </motion.div>
-          ))}
-        </motion.div>
+            <div className='auth-modal__features--list'>
+              {features?.map((feature) => (
+                <motion.div
+                  key={feature}
+                  variants={itemVariants}
+                  className='auth-modal__features--item'
+                >
+                  <div className='auth-modal__features--check'>
+                    <Check
+                      size={12}
+                      strokeWidth={1.8}
+                      role='img'
+                      aria-hidden='true'
+                      focusable='false'
+                    />
+                  </div>
 
-        <div className='auth-modal__footer'>
+                  <span>{feature}</span>
+                </motion.div>
+              ))}
+            </div>
+          </motion.div>
+        ) : null}
+
+        <motion.div variants={itemVariants} className='auth-modal__footer'>
           <div className='auth-modal__actions'>
             <motion.button
               type='button'
@@ -95,6 +136,18 @@ const AuthModal = ({
               <span>Continue with GitHub</span>
             </motion.button>
 
+            <div className='auth-modal__actions--security'>
+              <ShieldCheck
+                size={15}
+                strokeWidth={1.8}
+                role='img'
+                aria-hidden='true'
+                focusable='false'
+              />
+
+              <span>Secure sign-in powered by GitHub OAuth</span>
+            </div>
+
             {onBack && (
               <motion.button
                 type='button'
@@ -102,18 +155,19 @@ const AuthModal = ({
                 onClick={onBack}
                 className='auth-modal__actions--back'
               >
-                Go Back
+                <ArrowLeft
+                  size={15}
+                  strokeWidth={1.8}
+                  role='img'
+                  aria-hidden='true'
+                  focusable='false'
+                />
+
+                <span>Go Back</span>
               </motion.button>
             )}
           </div>
-
-          <motion.small
-            variants={itemVariants}
-            className='auth-modal__footer--info'
-          >
-            Secure OAuth authentication via GitHub
-          </motion.small>
-        </div>
+        </motion.div>
       </div>
     </motion.div>
   );

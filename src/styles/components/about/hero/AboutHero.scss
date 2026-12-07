@@ -75,7 +75,7 @@
     gap: 5rem;
 
     @include bp.lg {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(min-content, 1fr);
     }
   }
 }
