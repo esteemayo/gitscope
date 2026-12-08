@@ -10,6 +10,8 @@
 
   &__ring,
   &__fallback {
+    flex-shrink: 0;
+
     display: grid;
     place-items: center;
 

@@ -2,7 +2,7 @@
 
 import { motion } from 'framer-motion';
 
-import Avatar from '../ui/Avatar';
+import UserAvatar from '../ui/UserAvatar';
 
 import { formatDate } from '@/utils/formatDate';
 import { GithubUser } from '@/types/profile';
@@ -29,8 +29,8 @@ const ProfileHero = ({ user }: ProfileHeroProps) => {
           transition={{ delay: 0.25, duration: 0.45 }}
           className='profile-hero__avatar'
         >
-          <Avatar
-            imgSrc={user.avatar_url}
+          <UserAvatar
+            src={user.avatar_url}
             name={user.name}
             size={150}
             alt={`${user.login} github avatar`}

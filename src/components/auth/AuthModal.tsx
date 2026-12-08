@@ -1,12 +1,14 @@
 'use client';
 
 import { signIn } from 'next-auth/react';
-import { motion } from 'framer-motion';
+import { useState } from 'react';
 import { ArrowLeft, Check, LockKeyhole, ShieldCheck } from 'lucide-react';
+import { motion } from 'framer-motion';
 
+import Spinner from '../ui/Spinner';
 import GitHubLogoIcon from '../icons/GitHubLogoIcon';
-import { AuthModalProps } from '@/types/auth/auth.modal.type';
 
+import { AuthModalProps } from '@/types/auth/auth.modal.type';
 import '../../styles/components/auth/AuthModal.scss';
 
 const containerVariants = {
@@ -38,6 +40,21 @@ const AuthModal = ({
   icon: Icon,
   onBack,
 }: AuthModalProps) => {
+  const [isLoading, setIsLoading] = useState(false);
+
+  const handleSignIn = async () => {
+    setIsLoading(true);
+
+    try {
+      await signIn('github', {
+        callbackUrl: window.location.href,
+      });
+    } catch (err: unknown) {
+      setIsLoading(false);
+      console.log('GitHub authentication failed:', err);
+    }
+  };
+
   return (
     <motion.div
       variants={containerVariants}
@@ -124,16 +141,24 @@ const AuthModal = ({
             <motion.button
               type='button'
               variants={itemVariants}
-              onClick={() =>
-                signIn('github', {
-                  callbackUrl: window.location.href,
-                })
-              }
+              onClick={handleSignIn}
+              disabled={isLoading}
               className='auth-modal__actions--signin'
+              aria-disabled={isLoading}
             >
-              <GitHubLogoIcon />
+              {isLoading ? (
+                <>
+                  <Spinner size='md' variant='white' />
 
-              <span>Continue with GitHub</span>
+                  <span>Connecting to GitHub...</span>
+                </>
+              ) : (
+                <>
+                  <GitHubLogoIcon />
+
+                  <span>Continue with GitHub</span>
+                </>
+              )}
             </motion.button>
 
             <div className='auth-modal__actions--security'>

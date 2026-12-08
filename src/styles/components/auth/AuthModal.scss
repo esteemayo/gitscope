@@ -213,7 +213,7 @@
         color: currentColor;
       }
 
-      &:hover {
+      &:hover:not(:disabled) {
         background-color: #32383f;
         transform: translateY(-1px);
         box-shadow: 0 0.5rem 1.6rem rgba(0, 0, 0, 0.16);
@@ -233,7 +233,7 @@
 
       &:disabled {
         opacity: 0.65;
-        cursor: not-allowed;
+        cursor: wait;
       }
     }
 
@@ -252,18 +252,21 @@
       }
 
       span {
-        font-size: 1.1rem;
+        font-size: var(--fz-xxs);
         color: var(--text-muted);
         transition: color 0.25s ease;
       }
     }
 
     &--back {
+      align-self: center;
+
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 0.6rem;
 
+      width: fit-content;
       font-weight: 500;
       font-size: var(--fz-xxs);
       padding: 0.5rem 0;

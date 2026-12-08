@@ -3,8 +3,7 @@
 import { createPortal } from 'react-dom';
 import { useRef } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-
-import XmarkIcon from '../icons/XmarkIcon';
+import { X } from 'lucide-react';
 
 import { useEscapeKey } from '@/hooks/useEscapeKey';
 import { usePortal } from '@/hooks/usePortal';
@@ -104,7 +103,7 @@ const Modal = ({
             <motion.div
               ref={containerRef}
               variants={modalVariants}
-              className='modal__wrapper'
+              className='modal__panel'
               tabIndex={-1}
             >
               <div className='modal__body'>{children}</div>
@@ -112,7 +111,13 @@ const Modal = ({
               {showCloseButton && (
                 <div className='modal__close'>
                   <button type='button' className='modal__close--btn'>
-                    <XmarkIcon />
+                    <X
+                      size={20}
+                      strokeWidth={1.8}
+                      role='img'
+                      aria-hidden='true'
+                      focusable='false'
+                    />
                   </button>
                 </div>
               )}
