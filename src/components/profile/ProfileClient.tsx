@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
 
 import ProfileOverview from './ProfileOverview';
-import ProfileHero from './ProfileHero';
+import ProfileHero from './hero/ProfileHero';
 import LatestRepositories from './LatestRepositories';
 import Achievements from './Achievements';
 import ActivitySummary from './activity/ActivitySummary';
@@ -74,7 +74,7 @@ const ProfileClient = ({
           {isLoadingUser ? (
             <ProfileHeroSkeleton />
           ) : (
-            <ProfileHero user={user} />
+            <ProfileHero profile={user} />
           )}
 
           {isLoadingUser ? (
