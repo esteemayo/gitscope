@@ -15,7 +15,6 @@
     min-height: 34rem;
     padding: 3.2rem 2.4rem;
     padding: 4.8rem 8rem;
-    padding: 3.2rem 8rem;
 
     background-image:
       radial-gradient(
@@ -35,19 +34,19 @@
     isolation: isolate;
 
     @media (max-width: 56.25em) {
-      padding: 4.8rem 3.2rem;
+      padding: 4rem 3.2rem;
     }
 
     @include bp.md {
-      min-height: 37rem;
+      min-height: auto;
     }
 
     @include bp.sm {
-      min-height: 35rem;
+      padding: 3.2rem;
     }
 
     @media (max-width: 25em) {
-      padding: 4.8rem 1.6rem;
+      padding: 3.2rem 1.6rem;
     }
   }
 
@@ -59,6 +58,11 @@
     position: relative;
     width: 100%;
     max-width: 168rem;
+
+    @include bp.md {
+      flex-direction: column;
+      gap: 2rem;
+    }
   }
 
   &__decoration {
@@ -121,6 +125,11 @@
     @include bp.md {
       top: 2rem;
       left: 1.2rem;
+    }
+
+    @media (max-width: 25em) {
+      top: 0;
+      left: 0;
     }
   }
 

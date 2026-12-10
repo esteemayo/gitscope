@@ -1,18 +1,20 @@
-import { GithubUser } from '@/types/profile';
+import { GitHubUser } from '@/types/profile';
 
-export const mockUser: GithubUser = {
-  id: 1,
+export const MOCK_USER: GitHubUser = {
+  id: 100001,
   login: 'esteemayo',
   name: 'Emmanuel Adebayo',
   email: 'eadebayo15@gmail.com',
-  avatar_url: '/avatar-2.jpg',
-  bio: 'Frontend developer building modern developer experiences.',
-  location: 'Lagos, Nigeria',
+  avatar_url: 'https://avatars.githubusercontent.com/u/53280814?v=4',
+  html_url: 'https://github.com/esteemayo',
+  bio: 'Frontend developer passionate about building fast, accessible and scalable web applications.',
   company: 'SwiftPay Nigeria',
+  location: 'Lagos, Nigeria',
+  blog: '',
   twitter_username: 'esteem_ayo',
+  public_repos: 64,
   followers: 254,
   following: 82,
-  public_repos: 64,
   created_at: '2019-07-24T23:23:31Z',
   updated_at: '2021-09-30T17:45:07Z',
 };

@@ -1,24 +1,23 @@
 'use client';
 
+import clsx from 'clsx';
+
 import ProfileActions from './ProfileActions';
 import ProfileAvatar from './ProfileAvatar';
 import ProfileIdentity from './ProfileIdentity';
 
-import { formatDate } from '@/utils/formatDate';
-import { GithubUser } from '@/types/profile';
-import { GitHubProfile } from '@/types/dashboard';
-
+import { ProfileHeroProps } from '@/types/profile/hero/profile.hero.type';
 import '../../../styles/components/profile/hero/ProfileHero.scss';
 
-interface ProfileHeroProps {
-  profile: GitHubProfile;
-}
-
-const ProfileHero = ({ profile }: ProfileHeroProps) => {
+const ProfileHero = ({ profile, className = '', style }: ProfileHeroProps) => {
   const displayName = profile.name || profile.login;
 
   return (
-    <section className='profile-hero' aria-labelledby='profile-hero-title'>
+    <section
+      className={clsx('profile-hero', className)}
+      style={style}
+      aria-labelledby='profile-hero-title'
+    >
       <div className='profile-hero__banner'>
         <div className='profile-hero__container'>
           <div className='profile-hero__decoration' aria-hidden='true'>
@@ -32,12 +31,15 @@ const ProfileHero = ({ profile }: ProfileHeroProps) => {
           </div>
 
           <div className='profile-hero__content'>
-            <ProfileAvatar profile={profile} displayName={displayName} />
+            <ProfileAvatar
+              imgSrc={profile.avatar_url}
+              displayName={displayName}
+            />
 
-            <ProfileIdentity profile={profile} displayName={displayName} />
+            <ProfileIdentity {...profile} displayName={displayName} />
           </div>
 
-          <ProfileActions profile={profile} />
+          <ProfileActions {...profile} />
         </div>
       </div>
     </section>

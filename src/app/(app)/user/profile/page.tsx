@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import ProfileClient from '@/components/profile/ProfileClient';
 
 import { mockLanguages } from '@/data/profile/mockLanguages';
-import { mockUser } from '@/data/profile/mockUser';
+import { MOCK_USER } from '@/data/profile/mockUser';
 import { mockRepositories } from '@/data/profile/mockRepositories';
 
 export const metadata: Metadata = {
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 const ProfilePage = () => {
   return (
     <ProfileClient
-      user={mockUser}
+      user={MOCK_USER}
       languages={mockLanguages}
       repositories={mockRepositories}
     />

@@ -1,18 +1,20 @@
 import { type LucideIcon } from 'lucide-react';
 
-export interface GithubUser {
+export interface GitHubUser {
   id: number;
   login: string;
-  name: string;
+  name: string | null;
   email: string;
   avatar_url: string;
+  html_url: string;
   bio: string | null;
-  location: string | null;
   company: string | null;
+  location: string | null;
+  blog: string | null;
   twitter_username: string | null;
+  public_repos: number;
   followers: number;
   following: number;
-  public_repos: number;
   created_at: string;
   updated_at: string;
 }

@@ -27,9 +27,14 @@
     transform 0.25s ease;
 
   @include bp.md {
-    right: 50%;
-    bottom: 1.8rem;
-    transform: translateX(50%);
+    align-self: center;
+
+    position: static;
+    // right: 50%;
+    // bottom: 1.8rem;
+
+    // transform: translateX(50%);
+    transform: none;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -40,10 +45,6 @@
     background-color: rgba(79, 70, 229, 0.25);
     border-color: rgba(129, 140, 248, 0.7);
     transform: translateY(-2px);
-
-    @include bp.md {
-      transform: translate(50%, -2px);
-    }
   }
 
   &:focus-within {
@@ -54,6 +55,17 @@
   svg {
     flex-shrink: 0;
     color: currentColor;
+
+    &:first-child {
+      width: 2rem;
+      height: 2rem;
+    }
+
+    &:last-child {
+      width: 1.4rem;
+      height: 1.4rem;
+      stroke: currentColor;
+    }
   }
 
   span {

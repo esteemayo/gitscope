@@ -1,18 +1,20 @@
+import clsx from 'clsx';
+
 import UserAvatar from '@/components/ui/UserAvatar';
-import { GitHubProfile } from '@/types/dashboard';
+import { ProfileAvatarProps } from '@/types/profile/hero/profile.avatar.type';
 
 import '../../../styles/components/profile/hero/ProfileAvatar.scss';
 
-interface ProfileAvatarProps {
-  profile: GitHubProfile;
-  displayName: string;
-}
-
-const ProfileAvatar = ({ profile, displayName }: ProfileAvatarProps) => {
+const ProfileAvatar = ({
+  imgSrc,
+  displayName,
+  className = '',
+  style,
+}: ProfileAvatarProps) => {
   return (
-    <div className='profile-avatar'>
+    <div className={clsx('profile-avatar', className)} style={style}>
       <UserAvatar
-        src={profile.avatar_url}
+        src={imgSrc}
         name={displayName}
         size={120}
         alt={`${displayName}'s profile picture`}

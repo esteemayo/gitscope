@@ -1,22 +1,25 @@
+import clsx from 'clsx';
 import { ExternalLink } from 'lucide-react';
 
 import GitHubLogoIcon from '@/components/icons/GitHubLogoIcon';
+import { ProfileActionsProps } from '@/types/profile/hero/profile.actions.type';
 
-import { GitHubProfile } from '@/types/dashboard';
 import '../../../styles/components/profile/hero/ProfileActions.scss';
 
-interface ProfileActionsProps {
-  profile: GitHubProfile;
-}
-
-const ProfileActions = ({ profile }: ProfileActionsProps) => {
+const ProfileActions = ({
+  login,
+  html_url,
+  className = '',
+  style,
+}: ProfileActionsProps) => {
   return (
     <a
-      href={profile.html_url}
+      href={html_url}
       target='_blank'
       rel='noopener noreferrer'
-      className='profile-actions'
-      aria-label={`View ${profile.login}'s GitHub profile`}
+      className={clsx('profile-actions', className)}
+      style={style}
+      aria-label={`View ${login}'s GitHub profile`}
     >
       <GitHubLogoIcon />
 

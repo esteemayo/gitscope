@@ -1,0 +1,199 @@
+@use '../../../abstracts/mixins' as *;
+@use '../../../abstracts/animation';
+@use '../../../abstracts/responsive' as bp;
+
+.profile-hero-skeleton {
+  width: 100%;
+  margin-bottom: 2.8rem;
+
+  &__banner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+    min-height: 34rem;
+    padding: 3.2rem 2.4rem;
+    padding: 4.8rem 8rem;
+
+    background-image:
+      radial-gradient(
+        ellipse at 0% 0%,
+        rgba(147, 51, 234, 0.48),
+        transparent 48%
+      ),
+      radial-gradient(
+        ellipse at 100% 0%,
+        rgba(37, 99, 235, 0.42),
+        transparent 48%
+      ),
+      linear-gradient(125deg, #11102e 0%, #080d25 48%, #071b40 100%);
+    border: 1px solid rgba(99, 102, 241, 0.2);
+    overflow: hidden;
+    isolation: isolate;
+
+    @media (max-width: 56.25em) {
+      padding: 4rem 3.2rem;
+    }
+
+    @include bp.md {
+      min-height: auto;
+    }
+
+    @include bp.sm {
+      padding: 3.2rem;
+    }
+
+    @media (max-width: 25em) {
+      padding: 3.2rem 1.6rem;
+    }
+  }
+
+  &__container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+    width: 100%;
+    max-width: 168rem;
+
+    @include bp.md {
+      flex-direction: column;
+      gap: 2rem;
+    }
+  }
+
+  &__decoration {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  &__orb {
+    position: absolute;
+    display: block;
+    border: 1px solid rgba(129, 140, 248, 0.18);
+    border-radius: 100%;
+
+    &--one {
+      top: -20rem;
+      left: 8%;
+
+      width: 42rem;
+      height: 42rem;
+      background-color: rgba(147, 51, 234, 0.12);
+    }
+
+    &--two {
+      top: -30rem;
+      right: -12%;
+
+      width: 52rem;
+      height: 52rem;
+      background-color: rgba(37, 99, 235, 0.12);
+    }
+
+    &--three {
+      bottom: -29rem;
+      left: -5%;
+
+      width: 35rem;
+      height: 35rem;
+      border-color: rgba(168, 85, 247, 0.3);
+    }
+  }
+
+  &__grid {
+    position: absolute;
+    top: 4.8rem;
+    left: 3.6rem;
+
+    width: 14rem;
+    height: 11rem;
+    background-image: radial-gradient(
+      rgba(196, 181, 253, 0.45) 1.5px,
+      transparent 1.5px
+    );
+    background-size: 1.8rem 1.8rem;
+    mask-image: linear-gradient(135deg, #000, transparent);
+
+    @include bp.md {
+      top: 2rem;
+      left: 1.2rem;
+    }
+
+    @media (max-width: 25em) {
+      top: 0;
+      left: 0;
+    }
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+    max-width: 70rem;
+    text-align: center;
+  }
+
+  &__avatar {
+    width: 13.2rem;
+    height: 13.2rem;
+    padding: 4px;
+    margin-bottom: 1.6rem;
+    background-image: linear-gradient(135deg, #60a5fa, #8b5cf6, #d946ef);
+    box-shadow:
+      0 0 0 0.5rem rgba(99, 102, 241, 0.1),
+      0 0.8rem 3.5rem rgba(99, 102, 241, 0.2);
+    border-radius: 100%;
+    overflow: hidden;
+
+    :global(.react-loading-skeleton) {
+      border: 3px solid #11132d;
+    }
+  }
+
+  &__identity {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.9rem;
+
+    width: 100%;
+  }
+
+  &__bio {
+    display: flex;
+    justify-content: center;
+
+    width: 100%;
+    margin-top: 0.5rem;
+  }
+
+  &__membership {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.9rem;
+
+    margin-top: 1.3rem;
+    padding: 1rem 1.6rem;
+    background-color: rgba(99, 102, 241, 0.12);
+    backdrop-filter: blur(1.2rem);
+    color: #c7d2fe;
+    border: 1px solid rgba(165, 180, 252, 0.2);
+    border-radius: 99.9rem;
+  }
+
+  &__github {
+    position: absolute;
+    right: 2.4rem;
+    bottom: 2.2rem;
+  }
+}
