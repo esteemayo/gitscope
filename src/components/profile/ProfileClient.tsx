@@ -8,7 +8,7 @@ import ProfileHero from './hero/ProfileHero';
 import LatestRepositories from './LatestRepositories';
 import Achievements from './Achievements';
 import ActivitySummary from './activity/ActivitySummary';
-import ProfileStats from './ProfileStats';
+import ProfileStats from './stats/ProfileStats';
 import LanguageDistribution from './languageDistribution/LanguageDistribution';
 
 import ProfileStatsSkeleton from '../skeletons/profile/ProfileStatsSkeleton';
@@ -20,8 +20,8 @@ import ActivitySummarySkeleton from '../skeletons/profile/activity/ActivitySumma
 import { pageVariants } from '@/animations/page';
 import { fadeUpVariants } from '@/animations/fade';
 
-import { getAchievements } from '@/utils/profile/getAchievements';
 import { getTotalStars } from '@/utils/profile/getTotalStars';
+import { getAchievements } from '@/utils/profile/getAchievements';
 
 import { ProfileClientProps } from '@/types/profile/profile.client.type';
 import { mockActivitySummary } from '@/data/profile/mockActivitySummary';
@@ -29,15 +29,22 @@ import { mockActivitySummary } from '@/data/profile/mockActivitySummary';
 import '../../styles/components/profile/ProfileClient.scss';
 
 const ProfileClient = ({
-  user,
+  profile,
   languages,
   repositories,
 }: ProfileClientProps) => {
-  const achievements = getAchievements(user, repositories);
+  const achievements = getAchievements(profile, repositories);
 
   const [isLoadingUser, setIsLoadingUser] = useState(true);
   const [isLoadingRepo, setIsLoadingRepo] = useState(true);
   const [isLoadingActivity, setIsLoadingActivity] = useState(true);
+
+  const stats = {
+    followers: profile.followers,
+    following: profile.following,
+    repositories: profile.public_repos,
+    stars: getTotalStars(repositories),
+  };
 
   useEffect(() => {
     const timeout = setTimeout(() => setIsLoadingUser(false), 1200);
@@ -74,16 +81,13 @@ const ProfileClient = ({
           {isLoadingUser ? (
             <ProfileHeroSkeleton />
           ) : (
-            <ProfileHero profile={user} />
+            <ProfileHero profile={profile} />
           )}
 
           {isLoadingUser ? (
             <ProfileStatsSkeleton />
           ) : (
-            <ProfileStats
-              user={user}
-              totalStars={getTotalStars(repositories)}
-            />
+            <ProfileStats stats={stats} />
           )}
         </motion.section>
 
@@ -92,7 +96,7 @@ const ProfileClient = ({
           className='profile-client__section'
           aria-label='Profile Information'
         >
-          <ProfileOverview user={user} isLoading={isLoadingUser} />
+          <ProfileOverview user={profile} isLoading={isLoadingUser} />
         </motion.section>
 
         <motion.section

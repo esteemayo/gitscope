@@ -1,22 +1,54 @@
 import Skeleton from 'react-loading-skeleton';
 
+import 'react-loading-skeleton/dist/skeleton.css';
+import '../../../styles/components/skeletons/profile/ProfileStatsSkeleton.scss';
+
+const statAccents = ['#A78BFA', '#60A5FA', '#34D399', '#FBBF24'];
+
+type CustomAccentColor = React.CSSProperties & {
+  '--accent-color': string;
+};
+
 const ProfileStatsSkeleton = () => {
   return (
-    <div className='profile-stats'>
-      <div className='profile-stats__container'>
-        {[...Array(4)].map((_, index) => (
-          <article key={index} className='profile-metric'>
-            <Skeleton width={48} height={48} borderRadius={12} />
+    <section
+      className='profile-stats-skeleton'
+      aria-label='Loading profile statistics'
+    >
+      <div className='profile-stats-skeleton__container'>
+        <div className='profile-stats-skeleton__grid'>
+          {statAccents.map((accent, index) => (
+            <article
+              key={index}
+              className='profile-stats-skeleton__card'
+              style={
+                {
+                  '--accent-color': accent,
+                } as CustomAccentColor
+              }
+            >
+              <div className='profile-stats-skeleton__rail' aria-hidden='true'>
+                <span className='profile-stats-skeleton__marker' />
+              </div>
 
-            <div className='profile-metric__content'>
-              <Skeleton width={90} height={32} />
+              <div className='profile-stats-skeleton__icon'>
+                <Skeleton width={42} height={42} borderRadius={12} />
+              </div>
 
-              <Skeleton width={80} height={16} style={{ marginTop: 8 }} />
-            </div>
-          </article>
-        ))}
+              <div className='profile-stats-skeleton__content'>
+                <Skeleton width={76} height={13} />
+
+                <Skeleton
+                  width={index === 2 ? 64 : 52}
+                  height={30}
+                  className='profile-stats-skeleton__value'
+                />
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
-    </div>
+    </section>
   );
 };
 

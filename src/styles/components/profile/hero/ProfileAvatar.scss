@@ -16,6 +16,7 @@
     0 0 0 0.5rem rgba(99, 102, 241, 0.1),
     0 0.8rem 3.5rem rgba(99, 102, 241, 0.2);
   border-radius: 100%;
+  overflow: hidden;
 
   @include bp.md {
     width: 11.2rem;
@@ -27,11 +28,13 @@
     height: 10.4rem;
   }
 
-  & > * {
-    width: 100%;
-    height: 100%;
-    border: 3px solid #11132d;
-    border-radius: 100%;
-    overflow: hidden;
+  .user-avatar {
+    &__img {
+      width: 100%;
+      height: 100%;
+      border: 3px solid #11132d;
+      border-radius: 100%;
+      overflow: hidden;
+    }
   }
 }

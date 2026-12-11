@@ -1,5 +1,6 @@
 import Skeleton from 'react-loading-skeleton';
 
+import 'react-loading-skeleton/dist/skeleton.css';
 import '../../../styles/components/skeletons/profile/ProfileHeroSkeleton.scss';
 
 const ProfileHeroSkeleton = () => {

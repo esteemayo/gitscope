@@ -31,13 +31,21 @@
     }
 
     &--username {
-      display: inline-block;
-      font-size: var(--fz-sm);
-      color: #a5b4fc;
-      transition: color 0.25s ease;
+      &:link,
+      &:visited {
+        align-self: center;
 
-      @media (prefers-reduced-motion: reduce) {
-        transition: none;
+        position: relative;
+        display: inline-block;
+        font-size: var(--fz-sm);
+        color: #a5b4fc;
+        transition: color 0.25s ease;
+
+        @include animated-underline($color: #a5b4fc, $hoverColor: #c4b5fd);
+
+        @media (prefers-reduced-motion: reduce) {
+          transition: none;
+        }
       }
 
       &:hover {

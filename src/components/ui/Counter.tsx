@@ -3,13 +3,15 @@
 import { useEffect, useRef, useState } from 'react';
 import { animate, useInView, useMotionValue } from 'framer-motion';
 
+import { formatNumber } from '@/utils/formatNumber';
 import { CounterProps } from '@/types/ui/counter.type';
+
 import '../../styles/components/ui/Counter.scss';
 
 const Counter = ({
   value,
   duration = 1.5,
-  decimals = 0,
+  // decimals = 0,
   prefix,
   suffix,
 }: CounterProps) => {
@@ -47,10 +49,11 @@ const Counter = ({
   return (
     <span ref={ref} className='counter' aria-label={value.toLocaleString()}>
       {prefix}
-      {displayValue.toLocaleString(undefined, {
+      {/* {displayValue.toLocaleString(undefined, {
         minimumFractionDigits: decimals,
         maximumFractionDigits: decimals,
-      })}
+      })} */}
+      {formatNumber(displayValue)}
       {suffix}
     </span>
   );

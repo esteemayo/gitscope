@@ -3,6 +3,11 @@
 @use '../../../abstracts/responsive' as bp;
 
 .profile-hero-skeleton {
+  .react-loading-skeleton {
+    --base-color: #1c2340;
+    --highlight-color: #303b61;
+  }
+
   width: 100%;
   margin-bottom: 2.8rem;
 
@@ -143,19 +148,32 @@
   }
 
   &__avatar {
+    position: relative;
     width: 13.2rem;
     height: 13.2rem;
     padding: 4px;
     margin-bottom: 1.6rem;
     background-image: linear-gradient(135deg, #60a5fa, #8b5cf6, #d946ef);
+    border: 3px solid #11132d;
     box-shadow:
       0 0 0 0.5rem rgba(99, 102, 241, 0.1),
       0 0.8rem 3.5rem rgba(99, 102, 241, 0.2);
     border-radius: 100%;
     overflow: hidden;
 
-    :global(.react-loading-skeleton) {
-      border: 3px solid #11132d;
+    @include bp.md {
+      width: 11.2rem;
+      height: 11.2rem;
+    }
+
+    @include bp.sm {
+      width: 10.4rem;
+      height: 10.4rem;
+    }
+
+    span {
+      position: absolute;
+      inset: 0;
     }
   }
 
@@ -174,6 +192,12 @@
 
     width: 100%;
     margin-top: 0.5rem;
+
+    .react-loading-skeleton {
+      @include bp.sm {
+        width: 34rem !important;
+      }
+    }
   }
 
   &__membership {
@@ -189,11 +213,20 @@
     color: #c7d2fe;
     border: 1px solid rgba(165, 180, 252, 0.2);
     border-radius: 99.9rem;
+
+    @include bp.sm {
+      padding: 0.9rem 1.3rem;
+    }
   }
 
   &__github {
     position: absolute;
     right: 2.4rem;
     bottom: 2.2rem;
+
+    @include bp.md {
+      align-self: center;
+      position: static;
+    }
   }
 }

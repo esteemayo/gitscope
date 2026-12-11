@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 const ProfilePage = () => {
   return (
     <ProfileClient
-      user={MOCK_USER}
+      profile={MOCK_USER}
       languages={mockLanguages}
       repositories={mockRepositories}
     />

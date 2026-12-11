@@ -1,0 +1,37 @@
+@use '../../../abstracts/mixins' as *;
+@use '../../../abstracts/animation';
+@use '../../../abstracts/responsive' as bp;
+
+.profile-stats {
+  padding: 4rem 8rem 4rem;
+
+  @media (max-width: 56.25em) {
+    padding: 4rem 3.2rem 4rem;
+  }
+
+  @media (max-width: 25em) {
+    padding: 3rem 1.6rem 4rem;
+  }
+
+  &__container {
+    width: 100%;
+    max-width: 100rem;
+    min-width: 0;
+    margin-inline: auto;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(min-content, 1fr));
+    gap: 2rem;
+
+    @include bp.lg {
+      grid-template-columns: repeat(2, minmax(min-content, 1fr));
+      gap: 1.6rem;
+    }
+
+    @include bp.sm {
+      gap: 1.2rem;
+    }
+  }
+}

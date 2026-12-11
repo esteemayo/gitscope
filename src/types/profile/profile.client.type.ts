@@ -2,7 +2,7 @@ import { Language } from './language';
 import { GitHubUser, RepositoryType } from './index';
 
 export interface ProfileClientProps {
-  user: GitHubUser;
+  profile: GitHubUser;
   languages: Language[];
   repositories: RepositoryType[];
 }
