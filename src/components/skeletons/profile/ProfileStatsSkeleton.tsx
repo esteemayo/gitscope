@@ -31,12 +31,14 @@ const ProfileStatsSkeleton = () => {
                 <span className='profile-stats-skeleton__marker' />
               </div>
 
-              <div className='profile-stats-skeleton__icon'>
-                <Skeleton width={42} height={42} borderRadius={12} />
-              </div>
-
               <div className='profile-stats-skeleton__content'>
-                <Skeleton width={76} height={13} />
+                <div className='profile-stats-skeleton__header'>
+                  <div className='profile-stats-skeleton__icon'>
+                    <Skeleton width={42} height={42} borderRadius={12} />
+                  </div>
+
+                  <Skeleton width={86} height={13} />
+                </div>
 
                 <Skeleton
                   width={index === 2 ? 64 : 52}

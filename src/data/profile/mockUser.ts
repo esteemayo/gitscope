@@ -10,7 +10,7 @@ export const MOCK_USER: GitHubUser = {
   bio: 'Frontend developer passionate about building fast, accessible and scalable web applications.',
   company: 'SwiftPay Nigeria',
   location: 'Lagos, Nigeria',
-  blog: '',
+  blog: 'https://eadebayo.dev',
   twitter_username: 'esteem_ayo',
   public_repos: 64,
   followers: 254,

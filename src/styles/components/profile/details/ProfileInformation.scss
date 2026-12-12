@@ -1,6 +1,8 @@
-@use '../../abstracts/responsive' as bp;
+@use '../../../abstracts/mixins' as *;
+@use '../../../abstracts/animation';
+@use '../../../abstracts/responsive' as bp;
 
-.profile-meta {
+.profile-information {
   padding: 2rem;
   background-color: var(--bg-tertiary);
   border: 1px solid var(--border);

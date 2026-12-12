@@ -94,30 +94,36 @@
   }
 
   &__icon {
-    flex-shrink: 0;
-
-    display: grid;
-    place-items: center;
-
-    width: 4.2rem;
-    height: 4.2rem;
-    background-color: color-mix(in srgb, var(--accent-color) 12%, transparent);
-    color: var(--accent-color);
-    border: 1px solid color-mix(in srgb, var(--accent-color) 18%, transparent);
-    border-radius: var(--radius);
-
-    @include bp.sm {
-      width: 3.6rem;
-      height: 3.6rem;
+    .react-loading-skeleton {
+      @include bp.sm {
+        width: 3.6rem !important;
+        height: 3.6rem !important;
+      }
     }
   }
-
   &__content {
     display: flex;
     flex-direction: column;
+    justify-content: space-between;
     gap: 1rem;
 
+    width: 100%;
     min-width: 0;
+    padding: 2rem 2rem 1.8rem 2.4rem;
+
+    @include bp.sm {
+      padding: 1.5rem 1.2rem 1.5rem 1.7rem;
+    }
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+
+    @include bp.sm {
+      gap: 0.8rem;
+    }
   }
 
   &__value {

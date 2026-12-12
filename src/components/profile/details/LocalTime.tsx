@@ -6,11 +6,11 @@ import { useEffect, useMemo, useState } from 'react';
 
 import { getTimezone } from '@/utils/profile/getTimezone';
 import { fadeUpVariants } from '@/animations/fade';
-import { CurrentTimeCardProps } from '@/types/profile/current.time.card.type';
+import { LocalTimeProps } from '@/types/profile/details/local.time.type';
 
-import '../../styles/components/profile/CurrentTimeCard.scss';
+import '../../../styles/components/profile/details/LocalTime.scss';
 
-const CurrentTimeCard = ({ location }: CurrentTimeCardProps) => {
+const LocalTime = ({ location }: LocalTimeProps) => {
   const [time, setTime] = useState('');
 
   const timezone = useMemo(() => getTimezone(location), [location]);
@@ -103,4 +103,4 @@ const CurrentTimeCard = ({ location }: CurrentTimeCardProps) => {
   );
 };
 
-export default CurrentTimeCard;
+export default LocalTime;

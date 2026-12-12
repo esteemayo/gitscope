@@ -1,10 +1,10 @@
-import type { Metadata } from 'next';
+import { type Metadata } from 'next';
 
 import ProfileClient from '@/components/profile/ProfileClient';
 
-import { mockLanguages } from '@/data/profile/mockLanguages';
+import { MOCK_LANGUAGES } from '@/data/profile/mockLanguages';
 import { MOCK_USER } from '@/data/profile/mockUser';
-import { mockRepositories } from '@/data/profile/mockRepositories';
+import { MOCK_REPOSITORIES } from '@/data/profile/mockRepositories';
 
 export const metadata: Metadata = {
   title: 'User profile | GitScope Analytics',
@@ -16,8 +16,8 @@ const ProfilePage = () => {
   return (
     <ProfileClient
       profile={MOCK_USER}
-      languages={mockLanguages}
-      repositories={mockRepositories}
+      languages={MOCK_LANGUAGES}
+      repositories={MOCK_REPOSITORIES}
     />
   );
 };

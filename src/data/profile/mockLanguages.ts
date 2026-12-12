@@ -1,6 +1,6 @@
 import { Language } from '@/types/profile/language';
 
-export const mockLanguages: Language[] = [
+export const MOCK_LANGUAGES: Language[] = [
   {
     name: 'TypeScript',
     percentage: 48.6,

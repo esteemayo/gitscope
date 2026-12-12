@@ -1,6 +1,6 @@
 import { RepositoryType } from '@/types/profile';
 
-export const mockRepositories: RepositoryType[] = [
+export const MOCK_REPOSITORIES: RepositoryType[] = [
   {
     id: 1,
     name: 'gitscope',

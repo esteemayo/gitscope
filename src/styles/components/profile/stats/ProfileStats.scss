@@ -3,6 +3,10 @@
 @use '../../../abstracts/responsive' as bp;
 
 .profile-stats {
+  width: 100%;
+  max-width: 100rem;
+  min-width: 0;
+  margin-inline: auto;
   padding: 4rem 8rem 4rem;
 
   @media (max-width: 56.25em) {
@@ -15,9 +19,6 @@
 
   &__container {
     width: 100%;
-    max-width: 100rem;
-    min-width: 0;
-    margin-inline: auto;
   }
 
   &__grid {

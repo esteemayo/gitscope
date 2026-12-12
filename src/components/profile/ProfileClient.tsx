@@ -3,9 +3,9 @@
 import { motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
 
-import ProfileOverview from './ProfileOverview';
-import ProfileHero from './hero/ProfileHero';
 import LatestRepositories from './LatestRepositories';
+import ProfileHero from './hero/ProfileHero';
+import ProfileDetails from './details/ProfileDetails';
 import Achievements from './Achievements';
 import ActivitySummary from './activity/ActivitySummary';
 import ProfileStats from './stats/ProfileStats';
@@ -96,7 +96,7 @@ const ProfileClient = ({
           className='profile-client__section'
           aria-label='Profile Information'
         >
-          <ProfileOverview user={profile} isLoading={isLoadingUser} />
+          <ProfileDetails profile={profile} isLoading={isLoadingUser} />
         </motion.section>
 
         <motion.section
