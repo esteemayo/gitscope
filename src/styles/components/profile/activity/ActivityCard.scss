@@ -1,16 +1,24 @@
+@use '../../../abstracts/mixins' as *;
+@use '../../../abstracts/animation';
 @use '../../../abstracts/responsive' as bp;
 
 .activity-card {
+  position: relative;
+  min-width: 0;
   min-height: 18rem;
   padding: 2rem;
   background-color: var(--bg-tertiary);
   border: 1px solid var(--border);
   box-shadow: var(--shadow);
   border-radius: var(--radius);
-  transition: var(--transition);
   overflow: hidden;
+  isolation: isolate;
   cursor: default;
-  position: relative;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
 
   &::before {
     content: '';
@@ -21,10 +29,9 @@
     width: 4px;
     height: 100%;
 
-    background-color: var(--icon);
+    background-color: var(--color-blue-800, var(--color-purple-500));
     transform: scaleY(0);
     transform-origin: top;
-    transition: var(--transition);
     transition: 0.75s;
   }
 
@@ -34,9 +41,18 @@
 
   &:hover {
     transform: translateY(-4px);
-    border-color: color-mix(in srgb, var(--icon) 20%, transparent);
+    border-color: color-mix(
+      in srgb,
+      var(--color-blue-800, var(--color-purple-500)) 20%,
+      transparent
+    );
     box-shadow: 0 1.8rem 4rem rgba(0, 0, 0, 0.18);
-    box-shadow: 0 0 2rem color-mix(in srgb, var(--icon) 7%, transparent);
+    box-shadow: 0 0 2rem
+      color-mix(
+        in srgb,
+        var(--color-blue-800, var(--color-purple-500)) 7%,
+        transparent
+      );
 
     .activity-card__heading--icon {
       transform: rotate(-8deg) scale(1.08);
@@ -69,8 +85,12 @@
 
       width: 4.4rem;
       height: 4.4rem;
-      background-color: color-mix(in srgb, var(--icon) 7%, transparent);
-      color: var(--icon);
+      background-color: color-mix(
+        in srgb,
+        var(--color-blue-800, var(--color-purple-500)) 7%,
+        transparent
+      );
+      color: var(--color-blue-800, var(--color-purple-500));
       border-radius: var(--radius);
 
       svg {
@@ -89,6 +109,7 @@
       font-size: var(--fz-sm);
       color: var(--text-muted);
       line-height: 1.1;
+      transition: color 0.25s ease;
     }
   }
 
@@ -130,6 +151,7 @@
     &--neutral {
       strong {
         color: var(--text-muted);
+        transition: color 0.25s ease;
       }
     }
   }
@@ -155,6 +177,7 @@
       font-size: var(--fz-xs);
       font-size: 1.35rem;
       color: var(--text-muted);
+      transition: color 0.25s ease;
     }
   }
 }

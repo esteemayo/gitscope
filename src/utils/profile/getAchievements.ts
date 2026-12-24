@@ -1,5 +1,32 @@
-import { Flame, Rocket, Star, Trophy } from 'lucide-react';
-import { AchievementType, GitHubUser, RepositoryType } from '@/types/profile';
+import { Rocket, Star, Trophy, UsersRound } from 'lucide-react';
+
+import { formatNumber } from '../formatNumber';
+
+import { GitHubUser, RepositoryType } from '@/types/profile';
+import { AchievementType } from '@/types/profile/achievements';
+
+const getAccountAge = (createdAt: string) => {
+  const currentDate = new Date();
+  const createdDate = new Date(createdAt);
+
+  if (Number.isNaN(createdDate.getTime())) {
+    return 0;
+  }
+
+  let years = currentDate.getFullYear() - createdDate.getFullYear();
+
+  const anniversary = new Date(
+    currentDate.getFullYear(),
+    createdDate.getMonth(),
+    createdDate.getDate(),
+  );
+
+  if (currentDate < anniversary) {
+    years--;
+  }
+
+  return Math.max(0, years);
+};
 
 export const getAchievements = (user: GitHubUser, repos: RepositoryType[]) => {
   const achievements: AchievementType[] = [];
@@ -9,16 +36,17 @@ export const getAchievements = (user: GitHubUser, repos: RepositoryType[]) => {
     0,
   );
 
-  const accountAge =
-    new Date().getFullYear() - new Date(user.created_at).getFullYear();
+  const accountAge = getAccountAge(user.created_at);
 
   if (user.followers >= 100) {
     achievements.push({
       id: 'followers',
-      icon: Flame,
-      title: '100+ Followers',
-      description: 'Built a growing developer audience.',
-      accentColor: '#A78BFA'
+      icon: UsersRound,
+      title: 'Community Builder',
+      description: 'Reached 100 followers.',
+      accentColor: '#A78BFA',
+      metricLabel: 'Followers',
+      metricValue: `${formatNumber(user.followers)}${user.followers < 10_000 ? '+' : ''}`,
     });
   }
 
@@ -27,8 +55,10 @@ export const getAchievements = (user: GitHubUser, repos: RepositoryType[]) => {
       id: 'opensource',
       icon: Rocket,
       title: 'Open Source Explorer',
-      description: 'Published over 50 repositories.',
-      accentColor: '#60A5FA'
+      description: 'Published 50+ public repositories.',
+      accentColor: '#60A5FA',
+      metricLabel: 'Public repositories',
+      metricValue: `${formatNumber(user.public_repos)}${user.public_repos < 10_000 ? '+' : ''}`,
     });
   }
 
@@ -37,8 +67,10 @@ export const getAchievements = (user: GitHubUser, repos: RepositoryType[]) => {
       id: 'veteran',
       icon: Trophy,
       title: 'Veteran Developer',
-      description: 'GitHub member for over 5 years.',
-      accentColor: '#34D399'
+      description: 'On GitHub for 5+ years.',
+      accentColor: '#34D399',
+      metricLabel: 'Membership',
+      metricValue: `${accountAge}+ years`,
     });
   }
 
@@ -47,8 +79,10 @@ export const getAchievements = (user: GitHubUser, repos: RepositoryType[]) => {
       id: 'stars',
       icon: Star,
       title: 'Star Collector',
-      description: 'Collected 100+ stars across repositories.',
-      accentColor: '#FBBF24'
+      description: 'Earned 100 repository stars.',
+      accentColor: '#FBBF24',
+      metricLabel: 'Stars earned',
+      metricValue: `${formatNumber(totalStars)}${totalStars < 10_000 ? '+' : ''}`,
     });
   }
 

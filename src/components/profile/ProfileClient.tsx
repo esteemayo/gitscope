@@ -6,7 +6,7 @@ import { useEffect, useState } from 'react';
 import LatestRepositories from './LatestRepositories';
 import ProfileHero from './hero/ProfileHero';
 import DevelopmentFocus from './focus/DevelopmentFocus';
-import Achievements from './Achievements';
+import Achievements from './achievements/Achievements';
 import ActivitySummary from './activity/ActivitySummary';
 import ProfileStats from './stats/ProfileStats';
 import LanguageDistribution from './languageDistribution/LanguageDistribution';
@@ -126,16 +126,11 @@ const ProfileClient = ({
           )}
         </motion.section>
 
-        <motion.section
-          variants={fadeUpVariants}
-          className='profile-client__section'
-        >
-          {isLoadingUser ? (
-            <AchievementSkeleton />
-          ) : (
-            <Achievements achievements={achievements} />
-          )}
-        </motion.section>
+        {isLoadingUser ? (
+          <AchievementSkeleton />
+        ) : (
+          <Achievements achievements={achievements} />
+        )}
 
         <motion.section
           variants={fadeUpVariants}

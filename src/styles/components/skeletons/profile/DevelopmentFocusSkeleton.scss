@@ -3,4 +3,215 @@
 @use '../../../abstracts/responsive' as bp;
 
 .development-focus-skeleton {
+  width: 100%;
+  max-width: 140rem;
+  min-width: 0;
+  margin-inline: auto;
+  padding: 4rem 8rem 4rem;
+
+  @media (max-width: 56.25em) {
+    padding: 4rem 3.2rem 4rem;
+  }
+
+  @media (max-width: 25em) {
+    padding: 3rem 1.6rem 4rem;
+  }
+
+  &__container {
+    width: 100%;
+    padding: 2.4rem;
+    background-color: var(--bg-tertiary);
+    border: 1px solid var(--border);
+    border-radius: 2rem;
+    transition:
+      background-color 0.25s ease,
+      border-color 0.25s ease;
+
+    @media (max-width: 33.75em) {
+      padding: 1.8rem;
+    }
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.6rem;
+
+    margin-bottom: 2.6rem;
+
+    @media (max-width: 33.75em) {
+      align-items: flex-start;
+    }
+  }
+
+  &__heading {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+  }
+
+  &__heading-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+
+    min-width: 0;
+  }
+
+  &__content {
+    display: grid;
+    grid-template-columns: minmax(min-content, 1.15fr) minmax(
+        min-content,
+        0.85fr
+      );
+
+    gap: 2.8rem;
+
+    @media (max-width: 56.25em) {
+      grid-template-columns: minmax(min-content, 1fr);
+    }
+  }
+
+  &__section,
+  &__topics {
+    min-width: 0;
+  }
+
+  &__topics {
+    padding-left: 2.8rem;
+    border-left: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+    transition: border-color 0.25s ease;
+
+    @media (max-width: 56.25em) {
+      padding: 2.6rem 0 0;
+      border-top: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+      border-left: 0;
+    }
+  }
+
+  &__section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.2rem;
+
+    margin-bottom: 2.2rem;
+
+    & > div {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+  }
+
+  &__distribution {
+    display: block;
+    margin-bottom: 2.2rem;
+  }
+
+  &__language-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.7rem;
+
+    min-width: 0;
+  }
+
+  &__language-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  &__language-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.9rem;
+
+    & > div {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+  }
+
+  &__language-count {
+    margin-left: auto;
+  }
+
+  &__language-metrics {
+    display: grid;
+    grid-template-columns: 8.95fr 0.5fr;
+    gap: 1.2rem;
+
+    padding-left: 1.8rem;
+  }
+
+  &__progress {
+    flex: 1;
+  }
+
+  &__top-language {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+
+    padding: 1.3rem;
+    margin-top: 2.3rem;
+    background-color: var(--bg-secondary);
+    border: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+    border-radius: 1.1rem;
+    transition:
+      background-color 0.25s ease,
+      border-color 0.25s ease;
+
+    & > div {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+
+      min-width: 0;
+    }
+  }
+
+  &__topic-summary {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+
+    margin-bottom: 1.8rem;
+  }
+
+  &__topic-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(min-content, 1fr));
+    gap: 1rem;
+
+    @media (max-width: 33.75em) {
+      grid-template-columns: minmax(min-content, 1fr);
+    }
+  }
+
+  &__topic-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.8rem;
+
+    min-width: 0;
+    padding: 1.1rem 1rem;
+    background-color: var(--bg-secondary);
+    background-color: color-mix(
+      in srgb,
+      var(--accent-color) 2%,
+      var(--bg-secondary)
+    );
+    border: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+    border-radius: 0.9rem;
+    transition:
+      background-color 0.25s ease,
+      border-color 0.25s ease;
+  }
 }

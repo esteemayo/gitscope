@@ -2,7 +2,7 @@ import Skeleton from 'react-loading-skeleton';
 
 const AchievementSkeleton = () => {
   return (
-    <div className='achievements'>
+    <section className='achievements'>
       <div className='achievements__container'>
         <Skeleton width={200} height={28} />
         <Skeleton width={300} />
@@ -24,7 +24,7 @@ const AchievementSkeleton = () => {
           ))}
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 

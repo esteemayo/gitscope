@@ -1,5 +1,3 @@
-import { type LucideIcon } from 'lucide-react';
-
 export interface GitHubUser {
   id: number;
   login: string;
@@ -37,13 +35,5 @@ export interface RepositoryType {
   forks_count: number;
   updated_at: string;
   html_url: string;
-  topics?: string[]
-}
-
-export interface AchievementType {
-  id: string;
-  icon: LucideIcon | React.ComponentType;
-  title: string;
-  description: string;
-  accentColor: string;
+  topics?: string[];
 }
