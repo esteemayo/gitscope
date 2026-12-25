@@ -54,11 +54,13 @@
       white-space: nowrap;
       padding: 0.7rem 1.1rem;
       background-color: var(--bg-secondary);
+      color: var(--text-muted);
       border: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
       border-radius: 0.8rem;
       user-select: none;
       transition:
         background-color 0.25s ease,
+        color 0.25s ease,
         border-color 0.25s ease;
 
       @media (max-width: 37.5em) {
